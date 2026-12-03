@@ -1,9 +1,17 @@
-#ifdef VOXI_BOARD_MINICAM
+#if defined(VOXI_BOARD_MINICAM) || defined(VOXI_BOARD_ALPHA)
 #include "minicam_modem.h"
 #include "cellular_protocol.h"
 #include <Arduino.h>
 #include <uart_uhci.h>
 #include <driver/uart.h>
+#include "board_profile.h"
+#ifdef VOXI_BOARD_ALPHA
+constexpr int modemTx=17, modemRx=18;
+constexpr int modemBaud=115200;
+#else
+constexpr int modemTx=47, modemRx=48;
+constexpr int modemBaud=921600;
+#endif
 #include <driver/gpio.h>
 #include <esp_heap_caps.h>
 #include <atomic>
@@ -175,10 +183,14 @@ void minicamModemBegin(){
 }
 static void startModemResources(){
  if(resourcesStarted)return;
+#ifdef VOXI_BOARD_ALPHA
+ digitalWrite(BOARD_ALPHA_MODEM_EN,HIGH);
+ delay(1000);
+#endif
  ring=(uint8_t*)heap_caps_malloc(RING_SIZE,MALLOC_CAP_SPIRAM|MALLOC_CAP_8BIT);assert(ring);
  dmaQueue=xQueueCreate(64,sizeof(DmaItem));assert(dmaQueue);
- uart_config_t uart={};uart.baud_rate=921600;uart.data_bits=UART_DATA_8_BITS;uart.parity=UART_PARITY_DISABLE;uart.stop_bits=UART_STOP_BITS_1;uart.source_clk=UART_SCLK_DEFAULT;
- ESP_ERROR_CHECK(uart_param_config(UART_NUM_1,&uart));ESP_ERROR_CHECK(uart_set_pin(UART_NUM_1,47,48,UART_PIN_NO_CHANGE,UART_PIN_NO_CHANGE));gpio_set_pull_mode(GPIO_NUM_48,GPIO_PULLUP_ONLY);
+ uart_config_t uart={};uart.baud_rate=modemBaud;uart.data_bits=UART_DATA_8_BITS;uart.parity=UART_PARITY_DISABLE;uart.stop_bits=UART_STOP_BITS_1;uart.source_clk=UART_SCLK_DEFAULT;
+ ESP_ERROR_CHECK(uart_param_config(UART_NUM_1,&uart));ESP_ERROR_CHECK(uart_set_pin(UART_NUM_1,modemTx,modemRx,UART_PIN_NO_CHANGE,UART_PIN_NO_CHANGE));gpio_set_pull_mode(static_cast<gpio_num_t>(modemRx),GPIO_PULLUP_ONLY);
  UartUhci::Config config={UART_NUM_1,32,{64,512}};ESP_ERROR_CHECK(modem.Init(config));
  modem.SetRxCallback([](const UartUhci::RxEventData& event,void*)->bool{
   BaseType_t higher=pdFALSE;DmaItem item={event.buffer,event.recv_size};
@@ -240,7 +252,7 @@ void minicamModemDiagnostics(JsonDocument& out){State s;xSemaphoreTake(stateMute
  out["cellularDataRedials"]=s.redials;out["cellularRadioReattaches"]=s.reattaches;
  out["cellularReceiveMode"]=streamReceive?"buffered":"direct";out["cellularReceiveNotices"]=receiveNotices.load();
  out["cellularStreamReads"]=streamReads.load();out["cellularStreamReplies"]=streamReplies.load();out["cellularStreamErrors"]=streamErrors.load();
- out["cellularLastDropReason"]=s.dropReason;out["cellularLastDropAtMs"]=s.dropAt;out["cellularLargestPacket"]=s.largestPacket;out["cellularLargestLine"]=s.largestLine;out["cellularRingPeakBytes"]=s.ringPeak;out["cellularPollFailures"]=s.pollFailures;out["cellularResourcesActive"]=resourcesStarted;out["cellularUartDriver"]=resourcesStarted?"UHCI DMA":"not started";out["cellularDetected"]=s.detected;out["cellularModel"]=s.model;out["cellularBaud"]=921600;out["cellularSimReady"]=s.simReady;out["cellularRegistered"]=s.registered;out["cellularSignal"]=s.signal;out["cellularStatus"]=s.status;out["cellularTransportEnabled"]=(bool)selected;out["cellularDataReady"]=(bool)ipUp;out["cellularTcpConnected"]=(bool)socketUp;out["cellularTlsVerified"]=s.tlsVerified;out["cellularTlsError"]=s.tlsError;out["cellularSocketError"]=s.socketError;out["cellularLastAt"]=s.lastAt;out["cellularRxBytes"]=s.rxBytes;out["cellularTxBytes"]=s.txBytes;out["cellularRxOverflows"]=s.overflows;
+ out["cellularLastDropReason"]=s.dropReason;out["cellularLastDropAtMs"]=s.dropAt;out["cellularLargestPacket"]=s.largestPacket;out["cellularLargestLine"]=s.largestLine;out["cellularRingPeakBytes"]=s.ringPeak;out["cellularPollFailures"]=s.pollFailures;out["cellularResourcesActive"]=resourcesStarted;out["cellularUartDriver"]=resourcesStarted?"UHCI DMA":"not started";out["cellularDetected"]=s.detected;out["cellularModel"]=s.model;out["cellularBaud"]=modemBaud;out["cellularSimReady"]=s.simReady;out["cellularRegistered"]=s.registered;out["cellularSignal"]=s.signal;out["cellularStatus"]=s.status;out["cellularTransportEnabled"]=(bool)selected;out["cellularDataReady"]=(bool)ipUp;out["cellularTcpConnected"]=(bool)socketUp;out["cellularTlsVerified"]=s.tlsVerified;out["cellularTlsError"]=s.tlsError;out["cellularSocketError"]=s.socketError;out["cellularLastAt"]=s.lastAt;out["cellularRxBytes"]=s.rxBytes;out["cellularTxBytes"]=s.txBytes;out["cellularRxOverflows"]=s.overflows;
  xSemaphoreTake(ringMutex,portMAX_DELAY);out["cellularTcpBufferedBytes"]=ringUsed;xSemaphoreGive(ringMutex);
 }
 bool minicamModemStandby(){if(!resourcesStarted)return true;stopping=true;notifyManager();uint32_t began=millis();while(!stopped&&millis()-began<15000)delay(10);return stopped;}

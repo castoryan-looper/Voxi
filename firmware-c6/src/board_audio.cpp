@@ -1,5 +1,8 @@
 #if !defined(VOXI_BOARD_AMOLED) && !defined(VOXI_BOARD_MINICAM) && !defined(VOXI_BOARD_TAIJI) && !defined(VOXI_BOARD_TAIJI)
 #include "board_profile.h"
+#ifdef VOXI_BOARD_ALPHA
+#include "minicam_modem.h"
+#endif
 #include "board_audio.h"
 #include "diagnostics.h"
 #include "output_gain.h"
@@ -41,7 +44,24 @@ static void expWrite(uint8_t reg,uint8_t value){uint8_t b[]={reg,value};ESP_ERRO
 static int batteryMv=-1,batteryLevel=-1;
 int batteryPercent(){return batteryLevel;}
 int batteryMillivolts(){return batteryMv;}
+#ifdef VOXI_BOARD_ALPHA
+static void alphaVolumeTick() {
+  static const int8_t transitions[] = {0,-1,1,0,1,0,0,-1,-1,0,0,1,0,1,-1,0};
+  static int previous = -1;
+  static int steps = 0;
+  const int state = (digitalRead(10) << 1) | digitalRead(48);
+  if (previous >= 0) steps += transitions[(previous << 2) | state];
+  previous = state;
+  if (abs(steps) >= 4) {
+    volumePercent = constrain(volumePercent + (steps > 0 ? 5 : -5), 0, 100);
+    steps = 0;
+  }
+}
+#endif
 void boardStatusTick(){
+#ifdef VOXI_BOARD_ALPHA
+  alphaVolumeTick();
+#endif
   static uint32_t last=0;
   if(last&&millis()-last<30000)return;
   last=millis();uint32_t total=0;
@@ -59,6 +79,9 @@ static volatile uint32_t screenFullRefreshes=0,screenPartialRefreshes=0;
 #if ENABLE_EPAPER
 #ifdef VOXI_BOARD_S3G
 static S3GScreen screen;
+#elif defined(VOXI_BOARD_ALPHA)
+using AlphaPanel = GxEPD2_270_GDEY027T91;
+static GxEPD2_BW<AlphaPanel, AlphaPanel::HEIGHT> screen(AlphaPanel(13,14,15,16));
 #else
 static GxEPD2_BW<GxEPD2_154_D67,200> screen(GxEPD2_154_D67(7,15,11,10));
 #endif
@@ -85,11 +108,19 @@ static void statusIcons(const ScreenState& state){
 }
 
 static void screenTask(void*){
-#ifndef VOXI_BOARD_S3G
+#if defined(VOXI_BOARD_ALPHA)
+  SPI.begin(11,-1,12,13);
+  screen.epd2.selectSPI(SPI,SPISettings(2000000,MSBFIRST,SPI_MODE0));
+#elif !defined(VOXI_BOARD_S3G)
   pinMode(7,OUTPUT);pinMode(11,OUTPUT);pinMode(15,OUTPUT);
   SPI.begin(6,4,5,7);
 #endif
+#ifdef VOXI_BOARD_ALPHA
+  screen.init(115200,true,10,false);
+  screen.setRotation(1);
+#else
   screen.init(0,true,20,false);
+#endif
   ScreenState state,previous;bool drawn=false;unsigned refreshes=0;uint32_t refreshCompletedAt=0;
   while(true){
     if(standbyRequested){screen.powerOff();standbyDisplayReady=true;vTaskSuspend(nullptr);}
@@ -125,7 +156,7 @@ static void screenTask(void*){
     screen.setFullWindow();refreshes=0;screenFullRefreshes++;
 #else
     // Ghosting maintenance waits until idle; never flash a full refresh in speech.
-    if(!drawn||(refreshes>=60&&!active)){screen.setFullWindow();refreshes=0;screenFullRefreshes++;}else{screen.setPartialWindow(0,0,200,200);screenPartialRefreshes++;}
+    if(!drawn||(refreshes>=60&&!active)){screen.setFullWindow();refreshes=0;screenFullRefreshes++;}else{screen.setPartialWindow(0,0,screen.width(),screen.height());screenPartialRefreshes++;}
 #endif
     drawn=true;screen.firstPage();
     do{
@@ -206,6 +237,14 @@ void boardInit(){
   pinMode(17,OUTPUT);digitalWrite(17,HIGH); // battery power latch
   pinMode(42,OUTPUT);digitalWrite(42,LOW); // audio supply enable is active-low
   pinMode(46,OUTPUT);digitalWrite(46,LOW); // amplifier muted until codec clocks run
+#elif defined(VOXI_BOARD_ALPHA)
+  pinMode(10,INPUT_PULLUP);
+  pinMode(48,INPUT_PULLUP);
+  pinMode(BOARD_ALPHA_AMP_EN,OUTPUT);
+  digitalWrite(BOARD_ALPHA_AMP_EN,LOW);
+  pinMode(BOARD_ALPHA_MODEM_EN,OUTPUT);
+  digitalWrite(BOARD_ALPHA_MODEM_EN,LOW);
+  minicamModemBegin();
 #else
   i2c_device_config_t e={};e.dev_addr_length=I2C_ADDR_BIT_LEN_7;e.device_address=0x20;e.scl_speed_hz=100000;
   ESP_ERROR_CHECK(i2c_master_bus_add_device(bus,&e,&expander));
@@ -241,6 +280,8 @@ void boardInit(){
   audioFlush();
 #ifdef VOXI_BOARD_S3G
   digitalWrite(46,HIGH);
+#elif defined(VOXI_BOARD_ALPHA)
+  digitalWrite(BOARD_ALPHA_AMP_EN,HIGH);
 #else
   expWrite(1,0x2B);
 #endif
@@ -287,6 +328,8 @@ void speakerTestRun(){
   audioFlush();esp_codec_dev_set_out_mute(codec,false);esp_codec_dev_set_out_vol(codec,100);
 #ifdef VOXI_BOARD_S3G
   digitalWrite(46,HIGH);
+#elif defined(VOXI_BOARD_ALPHA)
+  digitalWrite(BOARD_ALPHA_AMP_EN,HIGH);
 #else
   expWrite(1,0x2B);
 #endif
@@ -302,7 +345,7 @@ void speakerTestRun(){
   delay(50);radioDebug(position==18000?"TEST DONE":"TEST ERROR",position==18000?"2 tones written to speaker":"Local tone write timeout");
 }
 
-bool boardPowerPressed(){return digitalRead(BOARD_POWER_KEY)==LOW;}
+bool boardPowerPressed(){return BOARD_POWER_KEY>=0 && digitalRead(BOARD_POWER_KEY)==LOW;}
 bool boardTouchPttPressed(){return false;}
 bool boardTouchActive(){return false;}
 int boardTouchWakePin(){return -1;}
@@ -316,6 +359,8 @@ bool boardPrepareStandby(){
  i2s_channel_disable(output);i2s_channel_disable(input);
 #ifdef VOXI_BOARD_S3G
  digitalWrite(46,LOW);digitalWrite(42,HIGH); // PA off, audio rail off; retain battery latch.
+#elif defined(VOXI_BOARD_ALPHA)
+ digitalWrite(BOARD_ALPHA_AMP_EN,LOW);
 #else
  expWrite(1,0x20); // Keep battery latch only, turn off audio/PA/e-paper supplies.
 #endif

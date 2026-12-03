@@ -21,7 +21,7 @@ SET_LOOP_TASK_STACK_SIZE(16384);
 #endif
 #include "runtime_config.h"
 #include "radio_network.h"
-#ifdef VOXI_BOARD_MINICAM
+#if defined(VOXI_BOARD_MINICAM) || defined(VOXI_BOARD_ALPHA)
 #include "cellular_socket.h"
 #endif
 #include "opus_reply.h"
@@ -46,11 +46,11 @@ class RadioSocket:public WebSocketsClient{
   CellularHeartbeat wifiHeartbeat;
   bool wifiWasConnected=false;
   String wifiFailure;
-#ifdef VOXI_BOARD_MINICAM
+#if defined(VOXI_BOARD_MINICAM) || defined(VOXI_BOARD_ALPHA)
   CellularSocket cell;
 #endif
 public:
-#ifdef VOXI_BOARD_MINICAM
+#if defined(VOXI_BOARD_MINICAM) || defined(VOXI_BOARD_ALPHA)
   void beginSslWithCA(const char* h,uint16_t p,const char* url,const char* ca){if(radioUsesCellular())cell.begin(h,p,url,ca);else WebSocketsClient::beginSslWithCA(h,p,url,ca);}
   void begin(const char* h,uint16_t p,const char* url){if(radioUsesCellular())cell.begin(h,p,url,nullptr);else WebSocketsClient::begin(h,p,url);}
   void setExtraHeaders(const char* h){if(radioUsesCellular())cell.setExtraHeaders(h);else WebSocketsClient::setExtraHeaders(h);}
@@ -62,44 +62,44 @@ public:
   void linkDiagnostics(JsonDocument& out){out["cellularLinkFailure"]=cell.lastFailure();out["cellularLinkFailureAtMs"]=cell.lastFailureTime();out["cellularRemoteCloseCode"]=cell.lastRemoteCloseCode();}
 #endif
   bool tlsReplyMissing()const{
-#ifdef VOXI_BOARD_MINICAM
+#if defined(VOXI_BOARD_MINICAM) || defined(VOXI_BOARD_ALPHA)
     return radioUsesCellular()&&cell.tlsReplyMissing();
 #else
     return false;
 #endif
   }
   void enableHeartbeat(uint32_t i,uint32_t t,uint8_t n){
-#ifdef VOXI_BOARD_MINICAM
+#if defined(VOXI_BOARD_MINICAM) || defined(VOXI_BOARD_ALPHA)
     if(radioUsesCellular()){cell.enableHeartbeat(i,t,n);return;}
 #endif
     WebSocketsClient::disableHeartbeat();
-#ifdef VOXI_BOARD_MINICAM
+#if defined(VOXI_BOARD_MINICAM) || defined(VOXI_BOARD_ALPHA)
     wifiHeartbeat.configure(i,t,n,millis(),true);
 #else
     wifiHeartbeat.configure(i,t,n,millis());
 #endif
   }
   void disableHeartbeat(){
-#ifdef VOXI_BOARD_MINICAM
+#if defined(VOXI_BOARD_MINICAM) || defined(VOXI_BOARD_ALPHA)
     if(radioUsesCellular()){cell.disableHeartbeat();return;}
 #endif
     WebSocketsClient::disableHeartbeat();wifiHeartbeat.configure(0,15000,2,millis());
   }
   void peerActivity(){
-#ifdef VOXI_BOARD_MINICAM
+#if defined(VOXI_BOARD_MINICAM) || defined(VOXI_BOARD_ALPHA)
     if(radioUsesCellular())return;
 #endif
     wifiHeartbeat.received(millis());
   }
   void connectionChanged(){wifiWasConnected=false;wifiHeartbeat.reset(millis());}
   String lastLinkFailure(){
-#ifdef VOXI_BOARD_MINICAM
+#if defined(VOXI_BOARD_MINICAM) || defined(VOXI_BOARD_ALPHA)
     if(radioUsesCellular())return cell.lastFailure().length()?cell.lastFailure():String("Gateway disconnected during reply");
 #endif
     return wifiFailure.length()?wifiFailure:String("Gateway disconnected during reply");
   }
   void loop(){
-#ifdef VOXI_BOARD_MINICAM
+#if defined(VOXI_BOARD_MINICAM) || defined(VOXI_BOARD_ALPHA)
     if(radioUsesCellular()){cell.loop();return;}
 #endif
     WebSocketsClient::loop();
@@ -110,23 +110,23 @@ public:
     else if(action==CellularHeartbeat::Ping&&!WebSocketsClient::sendPing()){wifiFailure="WiFi WebSocket Ping write failed";diagnosticError(wifiFailure.c_str());WebSocketsClient::disconnect();}
   }
   void resumeHeartbeat(){
-#ifdef VOXI_BOARD_MINICAM
+#if defined(VOXI_BOARD_MINICAM) || defined(VOXI_BOARD_ALPHA)
     if(radioUsesCellular()){cell.resumeHeartbeat();return;}
 #endif
-#ifdef VOXI_BOARD_MINICAM
+#if defined(VOXI_BOARD_MINICAM) || defined(VOXI_BOARD_ALPHA)
     enableHeartbeat(60000,45000,2);}
 #else
     enableHeartbeat(15000,15000,2);}
 #endif
   bool sendPcm(const uint8_t* data,size_t len){
-#ifdef VOXI_BOARD_MINICAM
+#if defined(VOXI_BOARD_MINICAM) || defined(VOXI_BOARD_ALPHA)
     if(radioUsesCellular())return cell.sendPcm(data,len);
 #endif
     static uint8_t wire[2048+14];if(len>2048)return false;
     memcpy(wire+14,data,len);return sendBIN(wire,len,true);
   }
   void writeFailure(bool binary,size_t bytes,uint32_t elapsed){
-#ifdef VOXI_BOARD_MINICAM
+#if defined(VOXI_BOARD_MINICAM) || defined(VOXI_BOARD_ALPHA)
     if(radioUsesCellular()){cell.writeFailure(binary,bytes,elapsed);return;}
 #endif
     int sys=errno,code=0;char tls[64]={},message[192];
@@ -141,12 +141,12 @@ RadioSocket ws;
 static bool uplinkOpusReady=false;
 #endif
 String authorizationHeader;
-#ifdef VOXI_BOARD_MINICAM
+#if defined(VOXI_BOARD_MINICAM) || defined(VOXI_BOARD_ALPHA)
 constexpr uint32_t RADIO_RECONNECT_MS=2000;
 #else
 constexpr uint32_t RADIO_RECONNECT_MS=5000;
 #endif
-#if defined(VOXI_BOARD_S3G)||defined(VOXI_BOARD_AMOLED)||defined(VOXI_BOARD_MINICAM)||defined(VOXI_BOARD_TAIJI)
+#if defined(VOXI_BOARD_S3G)||defined(VOXI_BOARD_AMOLED)||defined(VOXI_BOARD_MINICAM)||defined(VOXI_BOARD_TAIJI)||defined(VOXI_BOARD_ALPHA)
 constexpr size_t CAP=12*48000; // Reserve 12 seconds in external PSRAM, not internal DMA RAM.
 static uint8_t* playback=nullptr;
 #else
@@ -167,14 +167,14 @@ size_t head=0,tail=0,used=0;
 static uint32_t lastReplyPacketAt=0,replyGapMaxMs=0;
 static uint32_t playbackServiceAt=0,playbackServiceGapMaxMs=0;static size_t playbackPeakBytes=0;
 static uint32_t replyRxCrc=0,replyConsumedCrc=0,replyRxBytes=0,replyConsumedBytes=0;static bool replyIntegrityComplete=false;
-#if defined(VOXI_BOARD_S3G)||defined(VOXI_BOARD_AMOLED)||defined(VOXI_BOARD_MINICAM)||defined(VOXI_BOARD_TAIJI)
+#if defined(VOXI_BOARD_S3G)||defined(VOXI_BOARD_AMOLED)||defined(VOXI_BOARD_MINICAM)||defined(VOXI_BOARD_TAIJI)||defined(VOXI_BOARD_ALPHA)
 // The measured link has 2–3s gaps. Use PSRAM reserve and keep learned jitter
 // protection across turns rather than resetting to the C6's small watermark.
 static PlaybackGate playbackGate(2*48000,6*48000,48000,true);
 #else
 static PlaybackGate playbackGate;
 #endif
-#ifdef VOXI_BOARD_MINICAM
+#if defined(VOXI_BOARD_MINICAM) || defined(VOXI_BOARD_ALPHA)
 static String playbackFlowId;
 static uint32_t playbackCreditAt=0;
 #endif
@@ -203,14 +203,14 @@ void opusDiagnostics(JsonDocument& out){
      entry["name"]=channelLabels[slot].name;
    }
  }
-#ifdef VOXI_BOARD_MINICAM
+#if defined(VOXI_BOARD_MINICAM) || defined(VOXI_BOARD_ALPHA)
  out["playbackCreditActive"]=playbackFlowId.length()>0;out["playbackResumeMs"]=playbackGate.threshold()/48;
 #endif
 #ifdef VOXI_OPUS_UPLINK
  out["opusUplinkFrames"]=opusUplinkFrames;out["opusUplinkErrors"]=opusUplinkErrors;out["opusUplinkMaxUs"]=opusUplinkMaxUs;out["opusUplinkWireBytes"]=opusUplinkWireBytes;
  out["uplinkOpusReady"]=uplinkOpusReady;
 #endif
-#ifdef VOXI_BOARD_MINICAM
+#if defined(VOXI_BOARD_MINICAM) || defined(VOXI_BOARD_ALPHA)
  ws.linkDiagnostics(out);
 #endif
  out["replyTransportFormat"]=replyFormat();out["replyCodecConfirmed"]=replyCodecReady;out["replyWireBytesPerSecond"]=replyAudioBitrate/8+200+(replyBatched?117:0);
@@ -374,17 +374,17 @@ static void networkTask(void*){
   char identity[32];deviceIdentity(identity,sizeof(identity));
   authorizationHeader="Authorization: Bearer "+radioConfig.token+"\r\nX-Voxi-Device-Id: "+identity;
   authorizationHeader+="\r\nX-Voxi-Audio-Format: opus-24000-v1\r\nX-Voxi-Downlink-Codecs: ";
-#ifdef VOXI_BOARD_MINICAM
+#if defined(VOXI_BOARD_MINICAM) || defined(VOXI_BOARD_ALPHA)
   authorizationHeader+="opus-24000-batch-v1,";
 #endif
   authorizationHeader+="opus-24000-v1";
   authorizationHeader+="\r\nX-Voxi-Channels: blocks-v1";
-#ifdef VOXI_BOARD_MINICAM
+#if defined(VOXI_BOARD_MINICAM) || defined(VOXI_BOARD_ALPHA)
   authorizationHeader+="\r\nX-Voxi-Standby: connected-v1";
   if(radioUsesCellular())authorizationHeader+="\r\nX-Voxi-Link: cellular-v1";
 #endif
   ws.setExtraHeaders(authorizationHeader.c_str());ws.onEvent(socketEvent);ws.setReconnectInterval(RADIO_RECONNECT_MS);
-#ifdef VOXI_BOARD_MINICAM
+#if defined(VOXI_BOARD_MINICAM) || defined(VOXI_BOARD_ALPHA)
   ws.enableHeartbeat(60000,45000,2);
 #else
   ws.enableHeartbeat(15000,3000,2);
@@ -457,7 +457,7 @@ bool radioSetWarmStandby(bool idle){
 void control(const char* type){JsonDocument d;d["type"]=type;String s;serializeJson(d,s);sendText(s);}
 void flushAudio(){
  downlinkProbeWaiting=false;
-#ifdef VOXI_BOARD_MINICAM
+#if defined(VOXI_BOARD_MINICAM) || defined(VOXI_BOARD_ALPHA)
  playbackFlowId="";
 #endif
  cueActive=replyCuePlayed=micCueGuard=false;playbackGate.reset();fadeRemaining=playbackFadeSamples;lastPlaybackWriteAt=0;head=tail=used=0;ending=playing=thinking=false;played=0;audioFlush();}
@@ -533,7 +533,7 @@ void onWs(WStype_t t,uint8_t* data,size_t len){
     replyAudioBitrate=d["audioBitrate"]|16000;
     // C6 must keep its watermarks below the 96KB internal PCM buffer.
     playbackGate.resumeBytes=CAP<=2*48000?28800:48000;
-#ifdef VOXI_BOARD_MINICAM
+#if defined(VOXI_BOARD_MINICAM) || defined(VOXI_BOARD_ALPHA)
     playbackGate.resumeBytes=2*48000;playbackGate.recoveryStepBytes=48000;playbackGate.recoveryMaxBytes=4*48000;
 #endif
     if(uploading||replyPending)return;
@@ -559,7 +559,7 @@ void onWs(WStype_t t,uint8_t* data,size_t len){
   if(type=="audio_start"){
     downlinkProbeWaiting=false;discardProbeAudio=false;replyIsProbe=String(d["source"]|"")=="transport_probe";
     if(!replyCodecReady||!opusReplyReset()){diagnosticError("Opus not confirmed or decoder reset failed");fault();return;}
-#ifdef VOXI_BOARD_MINICAM
+#if defined(VOXI_BOARD_MINICAM) || defined(VOXI_BOARD_ALPHA)
     playbackFlowId=d["flowId"]|"";playbackCreditAt=0;
 #endif
     replyWireBytes=replyWireMessages=0;replyRxCrc=replyConsumedCrc=replyRxBytes=replyConsumedBytes=0;replyIntegrityComplete=false;lastReplyPacketAt=replyGapMaxMs=0;lastPlaybackWriteAt=playbackServiceAt=playbackServiceGapMaxMs=0;playbackPeakBytes=0;playbackGate.reset();fadeRemaining=playbackFadeSamples;radioDebug("BUFFERING","Reply audio: prebuffering");thinking=false;played=0;ending=false;playing=true;
@@ -599,7 +599,7 @@ static void cachedUploadTick(){
 }
 static bool canRecordDuringSwitch(){return channelSwitchAt&&millis()-channelSwitchAt<=90000;}
 bool radioCanStartRecording(){return channelEnabled(channel)&&(ready||canRecordDuringSwitch())&&!tx&&!uploading&&!thinking&&!playing&&!replyPending&&!audioCacheBusy()&&!probeActive&&!probeFinishing&&!uploadRecovery.pending;}
-#ifdef VOXI_BOARD_MINICAM
+#if defined(VOXI_BOARD_MINICAM) || defined(VOXI_BOARD_ALPHA)
 const char* radioIdleDisplayPhase(){
   if(tx||uploading||uploadRecovery.pending||playing||thinking||replyPending||cueActive||
      audioCacheBusy()||speakerTestPending()||probeActive||probeFinishing)return nullptr;
@@ -730,7 +730,7 @@ void audioTick(){
   }
   if(playbackGate.rebuffers!=previousRefills){fadeRemaining=playbackFadeSamples;radioDebug("BUFFERING","Audio jitter: refilling");}
   if(!tx&&playing&&ending&&used==0){replyIntegrityComplete=true;playing=ending=thinking=false;turnTiming.finished=millis();radioDebug(ready?"READY":"WAIT AI","Speaker playback complete");}
-#ifdef VOXI_BOARD_MINICAM
+#if defined(VOXI_BOARD_MINICAM) || defined(VOXI_BOARD_ALPHA)
   // Best-effort nonblocking enqueue; network task owns all TLS writes.
   // Absolute consumed bytes charge even delayed/in-flight audio to server credit.
   if(playing&&gatewayLinked&&playbackFlowId.length()&&millis()-playbackCreditAt>=1500){
@@ -753,7 +753,7 @@ void setup(){
   if(BOARD_POWER_KEY>=0)pinMode(BOARD_POWER_KEY,INPUT_PULLUP);
   encPrev=PIN_ENC_A>=0&&PIN_ENC_B>=0?(digitalRead(PIN_ENC_A)<<1)|digitalRead(PIN_ENC_B):0;
   diagnosticsBegin();boardInit();audioCacheInit();setupBegin();standbyBegin();
-#if defined(VOXI_BOARD_S3G)||defined(VOXI_BOARD_AMOLED)||defined(VOXI_BOARD_MINICAM)||defined(VOXI_BOARD_TAIJI)
+#if defined(VOXI_BOARD_S3G)||defined(VOXI_BOARD_AMOLED)||defined(VOXI_BOARD_MINICAM)||defined(VOXI_BOARD_TAIJI)||defined(VOXI_BOARD_ALPHA)
   playback=(uint8_t*)heap_caps_malloc(CAP,MALLOC_CAP_SPIRAM|MALLOC_CAP_8BIT);
   if(!playback){diagnosticError("S3 PSRAM unavailable: check OPI PSRAM settings");radioConfig.valid=false;}
 #endif
@@ -761,7 +761,7 @@ void setup(){
   displayChannel(channel,false);
   if(radioConfig.tls&&!radioUsesCellular())configTime(0,0,"ntp.tencent.com","pool.ntp.org");
   incoming=xQueueCreate(8,sizeof(Packet));outgoing=xQueueCreate(8,sizeof(TxPacket));
-#if defined(VOXI_BOARD_S3G)||defined(VOXI_BOARD_AMOLED)||defined(VOXI_BOARD_MINICAM)||defined(VOXI_BOARD_TAIJI)
+#if defined(VOXI_BOARD_S3G)||defined(VOXI_BOARD_AMOLED)||defined(VOXI_BOARD_MINICAM)||defined(VOXI_BOARD_TAIJI)||defined(VOXI_BOARD_ALPHA)
 #ifdef VOXI_OPUS_UPLINK
   constexpr uint32_t networkStack=32768;
 #else
@@ -817,7 +817,7 @@ void loop(){
     if(tx)diagnosticStage("recording");else if(uploading)diagnosticStage("sending");else if(thinking)diagnosticStage("thinking");else if(playing)diagnosticStage("receiving");else if(ready)diagnosticStage("ready");
     else diagnosticStage(!wifi?(radioUsesCellular()?"cellular_connecting":"wifi_connecting"):radioConfig.tls&&time(nullptr)<=1700000000?"sync_time":backendError?"backend_error":gatewayLinked?"ai_connecting":"gateway_connecting");
     // MiniCam keeps the live channel card visible above the setup footer.
-#ifndef VOXI_BOARD_MINICAM
+#if !defined(VOXI_BOARD_MINICAM) && !defined(VOXI_BOARD_ALPHA)
     if(!setupScreenActive())
 #endif
       displayConnection(channel,label,wifi,gatewayLinked,HWCDC::isPlugged());

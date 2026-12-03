@@ -1,4 +1,4 @@
-#ifdef VOXI_BOARD_MINICAM
+#if defined(VOXI_BOARD_MINICAM) || defined(VOXI_BOARD_ALPHA)
 #include "cellular_socket.h"
 #include "cellular_protocol.h"
 #include "minicam_modem.h"

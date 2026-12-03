@@ -1,3 +1,6 @@
+#ifdef VOXI_BOARD_ALPHA
+#include "minicam_modem.h"
+#endif
 #include "standby.h"
 #include "board_profile.h"
 #include "runtime_config.h"
@@ -78,7 +81,7 @@ static void loadConfig(){
   JsonDocument d;String stored=readStored();
   if(stored.length()&&!deserializeJson(d,stored)){
     radioConfig.networkMode=d["networkMode"]|"wifi";radioConfig.apn=d["apn"]|"";
-#ifndef VOXI_BOARD_MINICAM
+#if !defined(VOXI_BOARD_MINICAM) && !defined(VOXI_BOARD_ALPHA)
     radioConfig.networkMode="wifi";
 #endif
     radioConfig.ssid=d["ssid"]|"";radioConfig.password=d["password"]|"";radioConfig.host=d["host"]|"43.160.215.253";radioConfig.port=d["port"]|9443;
@@ -99,7 +102,7 @@ static void profilesJson(JsonDocument& d){
 static void fillConfig(JsonDocument& d){
   d["otaEnabled"]=false;
   d["networkMode"]=radioConfig.networkMode;d["apn"]=radioConfig.apn;
-#ifdef VOXI_BOARD_MINICAM
+#if defined(VOXI_BOARD_MINICAM) || defined(VOXI_BOARD_ALPHA)
   d["cellularSupported"]=true;
 #else
   d["cellularSupported"]=false;
@@ -153,7 +156,7 @@ static int saveConfig(JsonVariantConst body,JsonDocument& out){
   RadioConfig c=radioConfig;
   c.networkMode=body["networkMode"]|c.networkMode;c.apn=body["apn"]|c.apn;
   if(c.networkMode!="wifi"&&c.networkMode!="cellular")return fail(out,"连接模式无效");
-#ifndef VOXI_BOARD_MINICAM
+#if !defined(VOXI_BOARD_MINICAM) && !defined(VOXI_BOARD_ALPHA)
   if(c.networkMode=="cellular")return fail(out,"当前板型不支持4G模块");
 #endif
   if(c.apn.length()>63)return fail(out,"APN最长63字符");
@@ -195,7 +198,7 @@ static int dispatch(const String& method,JsonVariantConst body,JsonDocument& out
   }else if(method=="save")return saveConfig(body,out);
   else if(method=="network_select"){
     if(busyNow){out["error"]="请先结束对讲和播放";return 409;}
-#ifdef VOXI_BOARD_MINICAM
+#if defined(VOXI_BOARD_MINICAM) || defined(VOXI_BOARD_ALPHA)
     RadioConfig c=radioConfig;c.networkMode=body["networkMode"]|"";c.apn=body["apn"]|c.apn;
     if(c.networkMode!="wifi"&&c.networkMode!="cellular")return fail(out,"连接模式无效");
     if(c.apn.length()>63)return fail(out,"APN最长63字符");
@@ -295,7 +298,7 @@ void setupBegin(){
   web.on("/api/speaker/test",HTTP_POST,[](){webCall("speaker_test");});
   web.on("/api/setup/open",HTTP_POST,[](){webCall("open");});web.on("/api/setup/close",HTTP_POST,[](){webCall("close");});
   web.onNotFound([](){web.sendHeader("Location","http://192.168.4.1/",true);web.send(302,"text/plain","");});
-#ifdef VOXI_BOARD_MINICAM
+#if defined(VOXI_BOARD_MINICAM) || defined(VOXI_BOARD_ALPHA)
   minicamModemConfigure(radioUsesCellular(),radioConfig.apn.c_str());
 #endif
   WiFi.mode(radioUsesCellular()?WIFI_OFF:WIFI_STA);if(!radioUsesCellular()){WiFi.setSleep(false);WiFi.setAutoReconnect(false);}

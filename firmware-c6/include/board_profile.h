@@ -1,5 +1,21 @@
 #pragma once
-#if defined(VOXI_BOARD_TAIJI)
+#if defined(VOXI_BOARD_ALPHA)
+#define BOARD_NAME "Voxi-Alpha"
+#define BOARD_BOOT_KEY 1
+#define BOARD_POWER_KEY -1
+#define BOARD_BAT_ADC 2
+#define BOARD_I2C_SDA 4
+#define BOARD_I2C_SCL 5
+#define BOARD_I2S_MCLK 6
+#define BOARD_I2S_BCLK 7
+#define BOARD_I2S_WS 8
+#define BOARD_I2S_DOUT 9
+#define BOARD_I2S_DIN 47
+#define BOARD_ENCODER_A 39
+#define BOARD_ENCODER_B 40
+#define BOARD_ALPHA_AMP_EN 38
+#define BOARD_ALPHA_MODEM_EN 21
+#elif defined(VOXI_BOARD_TAIJI)
 #define BOARD_NAME "taiji-knob32-round-1.8"
 #define BOARD_BOOT_KEY -1
 #define BOARD_POWER_KEY -1

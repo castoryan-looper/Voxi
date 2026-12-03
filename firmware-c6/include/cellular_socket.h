@@ -1,5 +1,5 @@
 #pragma once
-#ifdef VOXI_BOARD_MINICAM
+#if defined(VOXI_BOARD_MINICAM) || defined(VOXI_BOARD_ALPHA)
 #include <Arduino.h>
 #include <WebSocketsClient.h>
 #include <mbedtls/ssl.h>
