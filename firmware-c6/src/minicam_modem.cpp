@@ -39,7 +39,7 @@ void minicamModemSetScreenOff(bool off){if(screenOff.exchange(off)!=off)notifyMa
 static char apn[64]={},response[2048]={};static size_t responseLength=0;
 static constexpr size_t RING_SIZE=128*1024,LINE_SIZE=128*1024+256;
 static uint8_t* ring;static size_t ringHead=0,ringTail=0,ringUsed=0;
-struct State{bool detected=false,simReady=false,registered=false,tlsVerified=false;int registration=-1,radioMode=-1,operatorMode=-1,signal=-1,tlsError=0,socketError=0;uint32_t rxBytes=0,txBytes=0,overflows=0,largestPacket=0,largestLine=0,ringPeak=0,pollFailures=0,dropAt=0,redials=0,reattaches=0;char dropReason[64]={};char model[48]={},status[48]="probing",lastAt[20]={};};
+struct State{bool detected=false,simReady=false,registered=false,tlsVerified=false;int registration=-1,radioMode=-1,operatorMode=-1,signal=-1,tlsError=0,socketError=0;uint32_t rxBytes=0,txBytes=0,overflows=0,largestPacket=0,largestLine=0,ringPeak=0,pollFailures=0,dropAt=0,redials=0,reattaches=0;char atReply[100]={},csqReply[100]={},ceregReply[100]={},mipcallReply[150]={};char dropReason[64]={};char model[48]={},status[48]="probing",lastAt[20]={};};
 static State state;
 static bool resourcesStarted=false;
 static void tcpFailed(const char* reason){socketUp=false;xSemaphoreTake(stateMutex,portMAX_DELAY);strlcpy(state.dropReason,reason,sizeof(state.dropReason));state.dropAt=millis();xSemaphoreGive(stateMutex);}
@@ -51,7 +51,17 @@ static bool command(const String& text,uint32_t timeout=3000,String* reply=nullp
  String commandLine=text+"\r\n";
  if(modem.Transmit((const uint8_t*)commandLine.c_str(),commandLine.length(),timeout)!=ESP_OK){waiting=false;xSemaphoreGive(commandMutex);return false;}
  auto result=xEventGroupWaitBits(events,DONE|FAILED,pdFALSE,pdFALSE,pdMS_TO_TICKS(timeout));
- waiting=false;if(reply)*reply=response;xSemaphoreGive(commandMutex);
+ waiting=false;
+#ifdef VOXI_BOARD_ALPHA
+ xSemaphoreTake(stateMutex,portMAX_DELAY);
+ const char* resultText=(result&DONE)?"OK":(result&FAILED)?"ERROR":"TIMEOUT";
+ if(text=="AT")strlcpy(state.atReply,resultText,sizeof(state.atReply));
+ if(text=="AT+CSQ")snprintf(state.csqReply,sizeof(state.csqReply),"%.75s %s",response,resultText);
+ if(text=="AT+CEREG?")snprintf(state.ceregReply,sizeof(state.ceregReply),"%.75s %s",response,resultText);
+ if(text=="AT+MIPCALL?")snprintf(state.mipcallReply,sizeof(state.mipcallReply),"%.125s %s",response,resultText);
+ xSemaphoreGive(stateMutex);
+#endif
+ if(reply)*reply=response;xSemaphoreGive(commandMutex);
  return (result&DONE)&&!(result&FAILED);
 }
 static void receiveHex(std::string_view hex,size_t bytes){
@@ -259,6 +269,7 @@ int minicamTcpRead(uint8_t* bytes,size_t capacity){
 void minicamTlsStatus(bool verified,int error){xSemaphoreTake(stateMutex,portMAX_DELAY);state.tlsVerified=verified;state.tlsError=error;xSemaphoreGive(stateMutex);}
 void minicamModemDiagnostics(JsonDocument& out){State s;xSemaphoreTake(stateMutex,portMAX_DELAY);s=state;xSemaphoreGive(stateMutex);
 #ifdef VOXI_BOARD_ALPHA
+ out["cellularAtReply"]=s.atReply;out["cellularCsqReply"]=s.csqReply;out["cellularCeregReply"]=s.ceregReply;out["cellularMipcallReply"]=s.mipcallReply;
  out["cellularRegistrationCode"]=s.registration;
  out["cellularRadioMode"]=s.radioMode;
  out["cellularOperatorMode"]=s.operatorMode;

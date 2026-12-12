@@ -14,6 +14,10 @@ void displaySetup(const char* name,const char* key,bool hotspot);
 void displayConnection(int channel,const char* label,bool wifi,bool gateway,bool usb);
 
 void boardStatusTick();
+#ifdef VOXI_BOARD_ALPHA
+int alphaTakeChannelDelta();
+void alphaSetDisplayChannel(int channel);
+#endif
 int batteryPercent();
 int batteryMillivolts();
 

@@ -674,14 +674,23 @@ void button(){
 void requestChannelDelta(int delta){standbyActivity();pendingChannel=nextEnabledChannel(pendingChannel,delta,enabledChannels);encAt=millis();}
 void encoder(){
   int action=bleAction();if(action&1)requestChannelDelta(1);if(action&2)requestChannelDelta(-1);
+#ifdef VOXI_BOARD_ALPHA
+  for(int delta=alphaTakeChannelDelta();delta;delta+=delta>0?-1:1)
+    requestChannelDelta(delta>0?1:-1);
+#else
   static const int8_t table[]={0,-1,1,0,1,0,0,-1,-1,0,0,1,0,1,-1,0};
   int now=PIN_ENC_A>=0&&PIN_ENC_B>=0?(digitalRead(PIN_ENC_A)<<1)|digitalRead(PIN_ENC_B):encPrev;
   if(now!=encPrev){encSteps+=table[(encPrev<<2)|now];encPrev=now;
     if(abs(encSteps)>=4){requestChannelDelta(encSteps>0?1:-1);encSteps=0;}}
+#endif
   // Coalesce rapid rotation, and defer switching until PTT is released.
   constexpr uint32_t settleMs=BOARD_ENCODER_A>=0?180:0;
   if(!stable&&!uploading&&!uploadRecovery.pending&&!replyPending&&!thinking&&!playing&&pendingChannel!=channel&&millis()-encAt>=settleMs){
-    tx=false;ready=false;flushAudio();channel=pendingChannel;if(!setupScreenActive())displayChannel(channel,false);
+    tx=false;ready=false;flushAudio();channel=pendingChannel;
+#ifdef VOXI_BOARD_ALPHA
+    alphaSetDisplayChannel(channel);
+#endif
+    if(!setupScreenActive())displayChannel(channel,false);
     channelSwitchAt=millis();channelReadyMs=0;requestCloudChannel();
   }
 }
@@ -780,6 +789,9 @@ void loop(){
   if(speakerTestPending()&&!standbyScreenOff()&&!tx&&!uploading&&!playing&&!thinking)speakerTestRun();
   if(!radioConfig.valid){
     button();
+#ifdef VOXI_BOARD_ALPHA
+    encoder();
+#endif
     static uint32_t screenAt=0;if(millis()-screenAt>1000&&!setupScreenActive()){screenAt=millis();displayConnection(channel,"SETUP NEEDED",radioNetworkConnected(),false,HWCDC::isPlugged());}
     int16_t discard[240];audioRead(discard,240);delay(1);return;
   }

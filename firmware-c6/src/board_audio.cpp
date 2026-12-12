@@ -3,6 +3,8 @@
 #ifdef VOXI_BOARD_ALPHA
 #include "minicam_modem.h"
 #include "radio_network.h"
+#include <atomic>
+#include <esp_timer.h>
 #endif
 #include "board_audio.h"
 #include "diagnostics.h"
@@ -46,18 +48,52 @@ static int batteryMv=-1,batteryLevel=-1;
 int batteryPercent(){return batteryLevel;}
 int batteryMillivolts(){return batteryMv;}
 #ifdef VOXI_BOARD_ALPHA
-static void alphaVolumeTick() {
-  static const int8_t transitions[] = {0,-1,1,0,1,0,0,-1,-1,0,0,1,0,1,-1,0};
-  static int previous = -1;
-  static int steps = 0;
-  const int state = (digitalRead(10) << 1) | digitalRead(48);
-  if (previous >= 0) steps += transitions[(previous << 2) | state];
-  previous = state;
-  if (abs(steps) >= 4) {
-    volumePercent = constrain(volumePercent + (steps > 0 ? 5 : -5), 0, 100);
-    steps = 0;
+struct AlphaEncoder {
+  int pinA, pinB;
+  int previous=0, steps=0;
+  std::atomic<int> pending{0};
+  std::atomic<unsigned> edges{0}, detents{0}, levels{0};
+
+  int read() const { return (digitalRead(pinA)<<1)|digitalRead(pinB); }
+  void sample() {
+    static constexpr int8_t transitions[]={0,-1,1,0,1,0,0,-1,-1,0,0,1,0,1,-1,0};
+    int next=read();
+    if(next!=previous){edges++;levels.fetch_or(1u<<next);}
+    steps+=transitions[(previous<<2)|next];
+    previous=next;
+    if(abs(steps)>=4){
+      detents++;
+      pending.fetch_add(steps>0?1:-1,std::memory_order_relaxed);
+      steps=0;
+    }
   }
+};
+static AlphaEncoder volumeEncoder{10,48};
+static AlphaEncoder channelEncoder{BOARD_ENCODER_A,BOARD_ENCODER_B};
+static esp_timer_handle_t encoderTimer;
+static int setupChannel=0;
+
+int alphaTakeChannelDelta(){return channelEncoder.pending.exchange(0);}
+void alphaSetDisplayChannel(int channel){setupChannel=channel;}
+
+static void sampleAlphaEncoders(void*){
+  volumeEncoder.sample();
+  channelEncoder.sample();
 }
+static void startAlphaEncoders(){
+  volumeEncoder.previous=volumeEncoder.read();
+  channelEncoder.previous=channelEncoder.read();
+  esp_timer_create_args_t args{};
+  args.callback=sampleAlphaEncoders;
+  args.name="alpha_encoders";
+  ESP_ERROR_CHECK(esp_timer_create(&args,&encoderTimer));
+  ESP_ERROR_CHECK(esp_timer_start_periodic(encoderTimer,1000));
+}
+static void alphaVolumeTick(){
+  int delta=volumeEncoder.pending.exchange(0);
+  if(delta)volumePercent=constrain(volumePercent+5*delta,0,100);
+}
+
 #endif
 void boardStatusTick(){
 #ifdef VOXI_BOARD_ALPHA
@@ -91,6 +127,7 @@ static QueueHandle_t screenQueue;
 static ScreenState screenBase;
 static void enqueueScreen(ScreenState s){
 #ifdef VOXI_BOARD_ALPHA
+  if(s.setup)s.channel=setupChannel;
   s.volume=speakerVolume();
   s.cellular=radioUsesCellular();
   s.dataReady=s.cellular&&minicamModemReady();
@@ -142,6 +179,7 @@ static void alphaPage(const ScreenState& s){
     else if(!label.disabled()&&label.asciiName())screen.printf("%.22s",label.name);
     else screen.print(s.online||s.gateway?"Cloud connected":"Cloud offline");
   }
+  if(s.setup){screen.setCursor(8,119);screen.printf("CH %02d",s.channelLabel.number(s.channel));}
   screen.drawRoundRect(6,132,164,32,4,ink);
   screen.setCursor(12,142);screen.setTextSize(strlen(s.debug.phase)>12?1:2);screen.printf("%.25s",s.debug.phase);
   screen.setTextSize(2);screen.setCursor(8,182);screen.printf("VOL  %3d%%",s.volume);
@@ -311,6 +349,7 @@ void boardInit(){
 #elif defined(VOXI_BOARD_ALPHA)
   pinMode(10,INPUT_PULLUP);
   pinMode(48,INPUT_PULLUP);
+  startAlphaEncoders();
   pinMode(BOARD_ALPHA_AMP_EN,OUTPUT);
   digitalWrite(BOARD_ALPHA_AMP_EN,LOW);
   pinMode(BOARD_ALPHA_MODEM_EN,OUTPUT);
@@ -387,6 +426,14 @@ bool speakerTestPending(){return testPending;}
 void speakerDiagnostics(JsonDocument& out){
 #ifdef VOXI_BOARD_ALPHA
   minicamModemDiagnostics(out);
+  out["encoderVolumeAB"]=volumeEncoder.read();
+  out["encoderVolumeEdges"]=volumeEncoder.edges.load();
+  out["encoderVolumeDetents"]=volumeEncoder.detents.load();
+  out["encoderVolumeLevels"]=volumeEncoder.levels.load();
+  out["encoderChannelAB"]=channelEncoder.read();
+  out["encoderChannelEdges"]=channelEncoder.edges.load();
+  out["encoderChannelDetents"]=channelEncoder.detents.load();
+  out["encoderChannelLevels"]=channelEncoder.levels.load();
 #if ENABLE_EPAPER
   static const char* links[]={"WiFi OFF","WiFi ON","4G OFF","4G ON"};
   int link=renderedLink;
@@ -400,7 +447,13 @@ void speakerDiagnostics(JsonDocument& out){
   out["screenFullRefreshes"]=(uint32_t)screenFullRefreshes;out["screenPartialRefreshes"]=(uint32_t)screenPartialRefreshes;out["codecDacRegister"]=codecDacRegister;out["codecExtraGainDb"]=6;out["pttHoldMs"]=300;out["speakerBoostDb"]=18;out["speakerVolume"]=volumePercent;out["speakerWrittenSamples"]=outputSamples;out["speakerPeak"]=outputPeak;out["speakerWriteErrors"]=outputErrors;}
 size_t audioWrite(const int16_t* mono,size_t samples){
   int16_t stereo[480];samples=min(samples,(size_t)240);
-  for(size_t i=0;i<samples;i++)stereo[2*i]=stereo[2*i+1]=speakerSample(mono[i],volumePercent);
+  int gainPercent=volumePercent;
+#ifdef VOXI_BOARD_ALPHA
+  // Scale the Alpha output to 60% of the original digital gain.
+  constexpr int alphaMaxGainPercent=60;
+  gainPercent=(gainPercent*alphaMaxGainPercent+50)/100;
+#endif
+  for(size_t i=0;i<samples;i++)stereo[2*i]=stereo[2*i+1]=speakerSample(mono[i],gainPercent);
   size_t bytes=0;esp_err_t err=i2s_channel_write(output,stereo,samples*4,&bytes,0);
   if(err!=ESP_OK&&err!=ESP_ERR_TIMEOUT){outputErrors++;diagnosticError("I2S speaker write failed");}
   size_t written=bytes/4;outputSamples+=written;
