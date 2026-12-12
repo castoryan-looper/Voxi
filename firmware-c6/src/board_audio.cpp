@@ -2,6 +2,7 @@
 #include "board_profile.h"
 #ifdef VOXI_BOARD_ALPHA
 #include "minicam_modem.h"
+#include "radio_network.h"
 #endif
 #include "board_audio.h"
 #include "diagnostics.h"
@@ -85,10 +86,70 @@ static GxEPD2_BW<AlphaPanel, AlphaPanel::HEIGHT> screen(AlphaPanel(13,14,15,16))
 #else
 static GxEPD2_BW<GxEPD2_154_D67,200> screen(GxEPD2_154_D67(7,15,11,10));
 #endif
-struct ScreenState{int channel=0,battery=-1,signal=0;bool online=false,setup=false,hotspot=false,wifi=false,gateway=false,usb=false;char name[24]={},key[16]={},label[24]={};RadioDebugSnapshot debug;ChannelLabel channelLabel;};
+struct ScreenState{int volume=0;bool cellular=false,dataReady=false;int channel=0,battery=-1,signal=0;bool online=false,setup=false,hotspot=false,wifi=false,gateway=false,usb=false;char name[24]={},key[16]={},label[24]={};RadioDebugSnapshot debug;ChannelLabel channelLabel;};
 static QueueHandle_t screenQueue;
 static ScreenState screenBase;
-static void enqueueScreen(ScreenState s){screenBase=s;s.channelLabel=radioChannelLabel(s.channel);s.debug=radioDebugRead();xQueueOverwrite(screenQueue,&s);}
+static void enqueueScreen(ScreenState s){
+#ifdef VOXI_BOARD_ALPHA
+  s.volume=speakerVolume();
+  s.cellular=radioUsesCellular();
+  s.dataReady=s.cellular&&minicamModemReady();
+  s.wifi=!s.cellular&&WiFi.status()==WL_CONNECTED;
+  if(s.cellular){
+    int csq=s.dataReady?minicamSignal():-1;
+    s.signal=csq<0||csq>31?0:1+(csq>=10)+(csq>=16)+(csq>=22);
+  }
+#endif
+  screenBase=s;s.channelLabel=radioChannelLabel(s.channel);s.debug=radioDebugRead();xQueueOverwrite(screenQueue,&s);}
+#ifdef VOXI_BOARD_ALPHA
+static volatile int renderedVolume=-1, renderedBars=0, renderedLink=-1;
+static void alphaPage(const ScreenState& s){
+  constexpr auto ink=GxEPD_BLACK;
+  screen.setTextWrap(false);
+  screen.setTextSize(1);
+  const bool connected=s.cellular?s.dataReady:s.wifi;
+  if(s.cellular){
+    for(int i=0;i<4;i++){
+      int h=4+i*4,x=8+i*6;
+      if(i<s.signal)screen.fillRect(x,24-h,4,h,ink);
+      else screen.drawRect(x,24-h,4,h,ink);
+    }
+  }else{
+    screen.fillCircle(19,23,2,ink);
+    for(int i=0;i<3;i++)if(!connected||i<s.signal)screen.drawCircleHelper(19,23,5+4*i,3,ink);
+  }
+  if(!connected)screen.drawLine(6,7,32,26,ink);
+  screen.setCursor(38,13);screen.printf("%s %s",s.cellular?"4G":"WiFi",connected?"ON":"OFF");
+  screen.setCursor(112,13);
+  if(s.battery<0)screen.print("--");else screen.printf("%3d%%",s.battery);
+  screen.drawRect(141,10,24,13,ink);screen.fillRect(165,14,3,5,ink);
+  if(s.battery>0)screen.fillRect(143,12,max(1,s.battery/5),9,ink);
+  screen.drawFastHLine(6,32,164,ink);
+  screen.setCursor(8,44);screen.print("VOXI / ALPHA");
+  screen.setCursor(8,64);
+  if(s.setup){
+    screen.setTextSize(2);screen.printf("%.13s",s.name);
+    screen.setTextSize(1);screen.setCursor(8,94);
+    screen.print(s.hotspot?"http://192.168.4.1/":"http://127.0.0.1:8788/");
+    screen.setCursor(8,109);
+    if(s.hotspot)screen.printf("KEY: %s",s.key);else screen.print("Chrome / Edge: Connect USB");
+  }else{
+    auto& label=s.channelLabel;
+    screen.setTextSize(4);
+    if(label.disabled())screen.print("CH --");else screen.printf("CH %02d",label.number(s.channel));
+    screen.setTextSize(1);screen.setCursor(8,105);
+    if(label.hasBitmap)screen.drawBitmap(8,100,label.bitmap,ChannelLabel::width,ChannelLabel::height,ink);
+    else if(!label.disabled()&&label.asciiName())screen.printf("%.22s",label.name);
+    else screen.print(s.online||s.gateway?"Cloud connected":"Cloud offline");
+  }
+  screen.drawRoundRect(6,132,164,32,4,ink);
+  screen.setCursor(12,142);screen.setTextSize(strlen(s.debug.phase)>12?1:2);screen.printf("%.25s",s.debug.phase);
+  screen.setTextSize(2);screen.setCursor(8,182);screen.printf("VOL  %3d%%",s.volume);
+  screen.drawRect(8,207,160,13,ink);
+  if(s.volume>0)screen.fillRect(10,209,156*s.volume/100,9,ink);
+  screen.setTextSize(1);screen.setCursor(8,240);screen.print(s.setup?"USB / NETWORK SETUP":"Hold PTT to talk");
+}
+#else
 static void statusIcons(const ScreenState& state){
   const int color=GxEPD_BLACK;
   // Wi-Fi arcs. A slash distinguishes disconnected from a weak signal.
@@ -107,6 +168,7 @@ static void statusIcons(const ScreenState& state){
   screen.drawFastHLine(10,33,180,color);
 }
 
+#endif
 static void screenTask(void*){
 #if defined(VOXI_BOARD_ALPHA)
   SPI.begin(11,-1,12,13);
@@ -117,7 +179,7 @@ static void screenTask(void*){
 #endif
 #ifdef VOXI_BOARD_ALPHA
   screen.init(115200,true,10,false);
-  screen.setRotation(1);
+  screen.setRotation(0);
 #else
   screen.init(0,true,20,false);
 #endif
@@ -138,7 +200,7 @@ static void screenTask(void*){
     if(!strcmp(state.debug.phase,"BUFFERING")||!strcmp(state.debug.phase,"DRAINING"))strlcpy(state.debug.phase,"PLAYING",sizeof(state.debug.phase));
     bool active=!strcmp(state.debug.phase,"PLAYING")||!strcmp(state.debug.phase,"RECORDING")||!strcmp(state.debug.phase,"SENDING")||!strcmp(state.debug.phase,"WAIT AI");
     bool labelChanged=memcmp(&state.channelLabel,&previous.channelLabel,sizeof(ChannelLabel))!=0;
-    bool samePage=drawn&&!labelChanged&&state.channel==previous.channel&&state.online==previous.online&&state.setup==previous.setup&&state.hotspot==previous.hotspot&&state.wifi==previous.wifi&&state.gateway==previous.gateway&&state.usb==previous.usb&&!strcmp(state.name,previous.name)&&!strcmp(state.key,previous.key);
+    bool samePage=state.volume==previous.volume&&state.cellular==previous.cellular&&state.dataReady==previous.dataReady&&drawn&&!labelChanged&&state.channel==previous.channel&&state.online==previous.online&&state.setup==previous.setup&&state.hotspot==previous.hotspot&&state.wifi==previous.wifi&&state.gateway==previous.gateway&&state.usb==previous.usb&&!strcmp(state.name,previous.name)&&!strcmp(state.key,previous.key);
 #ifdef VOXI_BOARD_S3G
     // Snapshot status in idle. Never follow per-second counters in speech.
     if(active)continue;
@@ -164,6 +226,9 @@ static void screenTask(void*){
 #ifdef VOXI_BOARD_S3G
       screen.fillRect(0,0,200,34,0xffe0);
 #endif
+#ifdef VOXI_BOARD_ALPHA
+      alphaPage(state);
+#else
       statusIcons(state);
       screen.setTextSize(1);screen.setCursor(12,41);screen.print("VOXI / AI RADIO");
       if(state.setup){
@@ -187,7 +252,13 @@ static void screenTask(void*){
       for(int i=0;i<3;i++){screen.setCursor(10,158+i*12);screen.print(state.debug.logs[i]);}
       screen.setCursor(10,190);screen.print(state.usb||state.setup?"USB settings + live debug":"Hold BOOT >0.3s to talk");
 
+#endif
     }while(screen.nextPage());
+#ifdef VOXI_BOARD_ALPHA
+    renderedVolume=state.volume;
+    renderedBars=state.signal;
+    renderedLink=state.cellular?(state.dataReady?3:2):(state.wifi?1:0);
+#endif
     screen.powerOff();refreshCompletedAt=millis();
   }
 }
@@ -313,7 +384,20 @@ size_t audioRead(int16_t* mono,size_t samples){
 static uint32_t outputSamples=0,outputErrors=0;static unsigned outputPeak=0;static volatile bool testPending=false;
 void speakerTestRequest(){testPending=true;}
 bool speakerTestPending(){return testPending;}
-void speakerDiagnostics(JsonDocument& out){out["screenFullRefreshes"]=(uint32_t)screenFullRefreshes;out["screenPartialRefreshes"]=(uint32_t)screenPartialRefreshes;out["codecDacRegister"]=codecDacRegister;out["codecExtraGainDb"]=6;out["pttHoldMs"]=300;out["speakerBoostDb"]=18;out["speakerVolume"]=volumePercent;out["speakerWrittenSamples"]=outputSamples;out["speakerPeak"]=outputPeak;out["speakerWriteErrors"]=outputErrors;}
+void speakerDiagnostics(JsonDocument& out){
+#ifdef VOXI_BOARD_ALPHA
+  minicamModemDiagnostics(out);
+#if ENABLE_EPAPER
+  static const char* links[]={"WiFi OFF","WiFi ON","4G OFF","4G ON"};
+  int link=renderedLink;
+  out["displayIcon"]=link<0?"pending":links[link];
+  out["displayVolume"]=int(renderedVolume);
+  out["displayBars"]=int(renderedBars);
+  out["displayWidth"]=screen.width();
+  out["displayHeight"]=screen.height();
+#endif
+#endif
+  out["screenFullRefreshes"]=(uint32_t)screenFullRefreshes;out["screenPartialRefreshes"]=(uint32_t)screenPartialRefreshes;out["codecDacRegister"]=codecDacRegister;out["codecExtraGainDb"]=6;out["pttHoldMs"]=300;out["speakerBoostDb"]=18;out["speakerVolume"]=volumePercent;out["speakerWrittenSamples"]=outputSamples;out["speakerPeak"]=outputPeak;out["speakerWriteErrors"]=outputErrors;}
 size_t audioWrite(const int16_t* mono,size_t samples){
   int16_t stereo[480];samples=min(samples,(size_t)240);
   for(size_t i=0;i<samples;i++)stereo[2*i]=stereo[2*i+1]=speakerSample(mono[i],volumePercent);

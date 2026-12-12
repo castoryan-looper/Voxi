@@ -39,7 +39,7 @@ void minicamModemSetScreenOff(bool off){if(screenOff.exchange(off)!=off)notifyMa
 static char apn[64]={},response[2048]={};static size_t responseLength=0;
 static constexpr size_t RING_SIZE=128*1024,LINE_SIZE=128*1024+256;
 static uint8_t* ring;static size_t ringHead=0,ringTail=0,ringUsed=0;
-struct State{bool detected=false,simReady=false,registered=false,tlsVerified=false;int signal=-1,tlsError=0,socketError=0;uint32_t rxBytes=0,txBytes=0,overflows=0,largestPacket=0,largestLine=0,ringPeak=0,pollFailures=0,dropAt=0,redials=0,reattaches=0;char dropReason[64]={};char model[48]={},status[48]="probing",lastAt[20]={};};
+struct State{bool detected=false,simReady=false,registered=false,tlsVerified=false;int registration=-1,radioMode=-1,operatorMode=-1,signal=-1,tlsError=0,socketError=0;uint32_t rxBytes=0,txBytes=0,overflows=0,largestPacket=0,largestLine=0,ringPeak=0,pollFailures=0,dropAt=0,redials=0,reattaches=0;char dropReason[64]={};char model[48]={},status[48]="probing",lastAt[20]={};};
 static State state;
 static bool resourcesStarted=false;
 static void tcpFailed(const char* reason){socketUp=false;xSemaphoreTake(stateMutex,portMAX_DELAY);strlcpy(state.dropReason,reason,sizeof(state.dropReason));state.dropAt=millis();xSemaphoreGive(stateMutex);}
@@ -104,10 +104,16 @@ static void parseLine(std::string_view line){
   int v=cellularInteger(args[count>1&&!quoted[1]?1:0]);
   const bool registered=v==1||v==5;
   xSemaphoreTake(stateMutex,portMAX_DELAY);
-  const bool changed=state.registered!=registered;state.registered=registered;
+  const bool changed=state.registered!=registered;state.registered=registered;state.registration=v;
   xSemaphoreGive(stateMutex);
   if(!registered){ipUp=false;char reason[48];snprintf(reason,sizeof(reason),"LTE registration lost: %d",v);tcpFailed(reason);}
   if(changed)notifyManager();
+ }
+ else if((name=="+CFUN"||name=="+COPS")&&count){
+  xSemaphoreTake(stateMutex,portMAX_DELAY);
+  if(name=="+CFUN")state.radioMode=cellularInteger(args[0]);
+  else state.operatorMode=cellularInteger(args[0]);
+  xSemaphoreGive(stateMutex);
  }
  else if(name=="+CSQ"&&count){xSemaphoreTake(stateMutex,portMAX_DELAY);state.signal=cellularInteger(args[0]);xSemaphoreGive(stateMutex);}
  else if(name=="+CPIN"&&count){xSemaphoreTake(stateMutex,portMAX_DELAY);state.simReady=args[0]=="READY";xSemaphoreGive(stateMutex);}
@@ -139,6 +145,9 @@ static void manager(void*){
  if(command("AT+CGMM",3000,&reply)){reply.trim();xSemaphoreTake(stateMutex,portMAX_DELAY);reply.toCharArray(state.model,sizeof(state.model));xSemaphoreGive(stateMutex);}
  if(selected&&apn[0]){command("AT+CFUN=0",5000);if(!command(String("AT+CGDCONT=1,\"IP\",\"")+apn+"\""))status("APN configuration rejected");}
  command("AT+CFUN=1",5000);command("AT+CEREG=2");
+#ifdef VOXI_BOARD_ALPHA
+ command("AT+CFUN?");command("AT+COPS?");
+#endif
  uint32_t activationAt=0;bool activationAttempted=false;
  for(;;){
   if(stopping){minicamTcpClose();bool ok=command("AT+CFUN=0",5000);if(ok)modem.StopReceive();stopped=ok;vTaskSuspend(nullptr);}
@@ -249,6 +258,11 @@ int minicamTcpRead(uint8_t* bytes,size_t capacity){
 }
 void minicamTlsStatus(bool verified,int error){xSemaphoreTake(stateMutex,portMAX_DELAY);state.tlsVerified=verified;state.tlsError=error;xSemaphoreGive(stateMutex);}
 void minicamModemDiagnostics(JsonDocument& out){State s;xSemaphoreTake(stateMutex,portMAX_DELAY);s=state;xSemaphoreGive(stateMutex);
+#ifdef VOXI_BOARD_ALPHA
+ out["cellularRegistrationCode"]=s.registration;
+ out["cellularRadioMode"]=s.radioMode;
+ out["cellularOperatorMode"]=s.operatorMode;
+#endif
  out["cellularDataRedials"]=s.redials;out["cellularRadioReattaches"]=s.reattaches;
  out["cellularReceiveMode"]=streamReceive?"buffered":"direct";out["cellularReceiveNotices"]=receiveNotices.load();
  out["cellularStreamReads"]=streamReads.load();out["cellularStreamReplies"]=streamReplies.load();out["cellularStreamErrors"]=streamErrors.load();

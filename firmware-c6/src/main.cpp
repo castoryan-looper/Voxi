@@ -822,6 +822,10 @@ void loop(){
 #endif
       displayConnection(channel,label,wifi,gatewayLinked,HWCDC::isPlugged());
   }
+  #ifdef VOXI_BOARD_ALPHA
+  // Keep USB diagnostics and modem tests available while tethered.
+  if(HWCDC::isPlugged()) standbyActivity();
+  #endif
   standbyTick(tx||uploading||uploadRecovery.pending||playing||thinking||replyPending||cueActive||audioCacheBusy()||speakerTestPending(),!radioConfig.valid||(WiFi.getMode()&WIFI_AP));
   delay(standbyScreenOff()?5:1);
 }
