@@ -1,0 +1,259 @@
+{
+  "CHG_REGN": {
+    "whole_net_mm": 72.82279664802861,
+    "paths": [
+      {
+        "from": "U4.22",
+        "to": "C42.1",
+        "length_mm_estimate": 2.1161690703675196,
+        "lines": [
+          "2beec2747da673be",
+          "7bc70aaa50a1baa4",
+          "825daa8d7d489145"
+        ],
+        "via_ids": [
+          "8e23c100bc8b5f44"
+        ],
+        "layers": [
+          1,
+          2
+        ]
+      },
+      {
+        "from": "U4.22",
+        "to": "R32.1",
+        "length_mm_estimate": 72.53167017035348,
+        "lines": [
+          "196e7e6f4f79f791",
+          "1a7ac32654f03453",
+          "217fc53c56d55070",
+          "28fc5d24f615f8dc",
+          "2beec2747da673be",
+          "2ccbbb6bf7ef7405",
+          "4f99dbd67dfd9ad4",
+          "5d61d3e9a2ea16e7",
+          "5dc03ed40df48e63",
+          "6042983a322dc7b0",
+          "62833975be3f916d",
+          "65168abdcce70f4e",
+          "65ce377391c0541b",
+          "6961776eaf2d26c4",
+          "7bc70aaa50a1baa4",
+          "89cc4b6d8f24c7bb",
+          "8eb2f11da49bd049",
+          "8f6cc650d12c4b77",
+          "9698e4ea49155bbc",
+          "a2be648103fed9da",
+          "a9fac62cbe8c6fca",
+          "b01c45124e335056",
+          "b5dba231c805c223",
+          "baec3e9ad7931a90",
+          "c586d46cd855d49b",
+          "caaaf91df58b4a1a",
+          "dc1ef4934cbfff63",
+          "deae49ecff86d889",
+          "e4339520b28c949e",
+          "e44aa91579fc2c29",
+          "e47176d081187a06",
+          "ee462614df3f6778"
+        ],
+        "via_ids": [
+          "029d5a2d6dd86b4c",
+          "16aeda529f4152f2",
+          "1b83ab8a3afe2d0c",
+          "224451f09b6050fd",
+          "225dd9ea3189c075",
+          "5d29a20798fdfa11",
+          "8e23c100bc8b5f44",
+          "970b0d0649ae81c8"
+        ],
+        "layers": [
+          1,
+          2,
+          16
+        ]
+      }
+    ]
+  },
+  "CHG_PMID": {
+    "whole_net_mm": 9.75272914384089,
+    "paths": [
+      {
+        "from": "U4.23",
+        "to": "C41.1",
+        "length_mm_estimate": 9.754776878292512,
+        "lines": [
+          "126bf47f533560dc",
+          "1d4133eed8d0d3d6",
+          "22949b6980431de2",
+          "a45adc044f298027",
+          "a5cdc3e8425fd842",
+          "c893cd0f8f4aecb5",
+          "c9a0f6d5ccf75c91",
+          "e98ea17159012c78"
+        ],
+        "via_ids": [
+          "4d9dd9da338b7a00",
+          "b99c23813b1b10ae"
+        ],
+        "layers": [
+          1,
+          16
+        ]
+      }
+    ]
+  },
+  "MAIN_FB": {
+    "whole_net_mm": 18.685258096652536,
+    "paths": [
+      {
+        "from": "U5.5",
+        "to": "R40.2",
+        "length_mm_estimate": 12.449920499236116,
+        "lines": [
+          "002f04bb78a23c03",
+          "055d73755ea97e68",
+          "0c1f2ec8773a2fc0",
+          "25413091ed5e51c2",
+          "4e3bda63f545446e",
+          "5375d3b8b422b65d",
+          "67c770c5db24604c",
+          "68f2f3908fa7da64",
+          "703a9ac2e5f6f6f2",
+          "71d6a57c5f0662ab",
+          "72a911e6f7276518",
+          "7a4a2227faee66ee",
+          "9ac6ecd663a18acf",
+          "9d77fa651063a8f3",
+          "b8ddd154b0e1c65b",
+          "c49a9f3f4e8a0d08",
+          "d7ebecbe7058d5c6",
+          "d8232508036904ef",
+          "f84c41efaa911431"
+        ],
+        "via_ids": [
+          "be78aa9acb821b75",
+          "fb03b6fdbec70813"
+        ],
+        "layers": [
+          1,
+          2,
+          16
+        ]
+      },
+      {
+        "from": "U5.5",
+        "to": "R41.1",
+        "length_mm_estimate": 15.807262116794194,
+        "lines": [
+          "002f04bb78a23c03",
+          "055d73755ea97e68",
+          "086f5c02cf499351",
+          "19edfd035be907df",
+          "28aacd7e00c0dc72",
+          "331ced31c92318bd",
+          "4e3bda63f545446e",
+          "5375d3b8b422b65d",
+          "67c770c5db24604c",
+          "703a9ac2e5f6f6f2",
+          "730b58a3ab0e9edf",
+          "79bfe9be3a97c3dc",
+          "7a4a2227faee66ee",
+          "8a067f53ee0dbdc3",
+          "9ac6ecd663a18acf",
+          "9d77fa651063a8f3",
+          "a5df04e926d0527e",
+          "b8ddd154b0e1c65b",
+          "c24d899c52986576",
+          "c46af681b234d87e",
+          "c49a9f3f4e8a0d08",
+          "d7ebecbe7058d5c6",
+          "d8232508036904ef",
+          "f016a72d6f9b5ad1",
+          "f84c41efaa911431"
+        ],
+        "via_ids": [
+          "5f944bb59b7a6499",
+          "fb03b6fdbec70813"
+        ],
+        "layers": [
+          1,
+          2,
+          16
+        ]
+      }
+    ]
+  },
+  "RADIO_FB": {
+    "whole_net_mm": 12.531589856231625,
+    "paths": [
+      {
+        "from": "U6.5",
+        "to": "R43.2",
+        "length_mm_estimate": 6.948258878969419,
+        "lines": [
+          "0868f1cbbf58a9ce",
+          "2b0866a4780adf7a",
+          "47c363f6254ee593",
+          "6d2d641c6c1ce8f1",
+          "777844ad05ec4cee",
+          "7972ddcf95aaef17",
+          "a117cff88f82749f",
+          "c71d0c2615c2f487",
+          "e763e531703c90c4"
+        ],
+        "via_ids": [],
+        "layers": [
+          1
+        ]
+      },
+      {
+        "from": "U6.5",
+        "to": "R44.1",
+        "length_mm_estimate": 12.332308213407515,
+        "lines": [
+          "0868f1cbbf58a9ce",
+          "2388752ad4cbd371",
+          "2b0866a4780adf7a",
+          "47c363f6254ee593",
+          "6d2d641c6c1ce8f1",
+          "777844ad05ec4cee",
+          "7972ddcf95aaef17",
+          "975a2165a75ae622",
+          "9c2ecc14452bd960",
+          "a117cff88f82749f",
+          "c71d0c2615c2f487",
+          "e763e531703c90c4"
+        ],
+        "via_ids": [],
+        "layers": [
+          1
+        ]
+      }
+    ]
+  },
+  "MODEM_BAT": {
+    "whole_net_mm": 29.92199671309203,
+    "paths": [
+      {
+        "from": "U7.7",
+        "to": "JML1.6",
+        "length_mm_estimate": 8.334316306137616,
+        "lines": [
+          "109dabac4ac2174c",
+          "69bbc0cf48673ead",
+          "7bdb4464347b9592",
+          "d52464f2360834f7",
+          "fc6121ab9df187e5"
+        ],
+        "via_ids": [
+          "b811d1e7642a7770"
+        ],
+        "layers": [
+          1,
+          2
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,1 @@
+Native USB whole-net length DRC cleared. Main pin-to-pin path, impedance, power and assembly reviews remain. Not released for fabrication.

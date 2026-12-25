@@ -28,7 +28,7 @@ sudo python3 /usr/local/lib/codex-pocket-autodeploy/autodeploy.py status
 # 等待部署完成后：
 cd ~/Voxi
 git -c core.hooksPath=/dev/null pull --ff-only
-sudo bash deploy/deploy.sh
+sudo bash software/deploy/deploy.sh
 docker exec codex-pocket-gateway-1 python -c 'import os;from pathlib import Path;print("Whisper model ready:",(Path(os.environ["POCKET_MODEL_DIR"])/"model.bin").is_file())'
 ```
 

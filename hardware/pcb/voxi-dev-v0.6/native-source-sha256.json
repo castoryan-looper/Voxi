@@ -1,0 +1,15 @@
+{
+  "eprj3-intro.md": "aa51d38bb0c3cc0fe8270da65b63f16a3ee905c601212724ddbd289d5e06529b",
+  "panel\\Panel1.epan2": "c693124d3e7329f523ddf7e45bc533eecd2026dba046e857aafdef5b1cf15078",
+  "pcb\\PCB1.epcb2": "b7a4bd8371e9db289bc08cd26a8af910858a0c32384a0d01deb25ba5337e7dd6",
+  "sch\\Schematic1\\01-MCU-USB.esch2": "f9a3e547b9060d415002f2fe46bc03bffc1d5800c91bbe1f159d38f96005e75a",
+  "sch\\Schematic1\\02-Power-Battery.esch2": "bbd15339846d8eb37cd3817899343c89f1c31122082743b3c1e87fb39d49bfd0",
+  "sch\\Schematic1\\02B-Regulators.esch2": "ea71d259b34359b30334251174a8c3ed0e4f47b5e8867727e1ebe2835ecd11ed",
+  "sch\\Schematic1\\02C-Power-Control.esch2": "6ccb5467c86339d9cc6027235007618030a1f11e7fb807804e4320884dacc975",
+  "sch\\Schematic1\\03-Audio.esch2": "685c099e538612a36a0fff26eb1b772087af4f10930e8d182029e81792453e43",
+  "sch\\Schematic1\\04-Display.esch2": "8cae621b753f1deaab9f786db3575966380f76f1df8851adde2a935341edc309",
+  "sch\\Schematic1\\05-ML307.esch2": "30e6bfec88b956969fae8d637b07ce16383f548bb22d00fe51b8714d3c461aa9",
+  "sch\\Schematic1\\06-Controls.esch2": "85795330dd66ed8d1a2831d54aadd9f1a8e45c34014154495cbe14f2c5859834",
+  "sch\\Schematic1\\Schematic1.ecfg": "1a7e51b35b63725fbb641ab2cef5fc480486cccd70fd7809fae02f095f3c8ab7",
+  "voxi-dev.eprj3": "ef54088289b65ba4f5153d68e04225f41b430b7b7080b3639534df39d5e0ae39"
+}

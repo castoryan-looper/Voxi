@@ -1,0 +1,17 @@
+﻿id,part_or_requirement,quantity,function,selection_status,envelope_or_notes
+DISP,YRD0270BBS800F7-V2.0-Y1,1,display,user-datasheet;physical-fit-TBD,45.8x70.42x~1.0 mm;active38.192x57.288
+MODEM,ML307R Tiny CORE,1,4G,module-variant-to-lock,20x19x6 mm;BAT harness
+BATTERY,TBD 1S protected Li-ion with NTC,1,battery,not-selected,26x43x5 mm placeholder;capacity TBD
+SPK,CMS-151125-078SP,1,speaker,candidate-not-locked,15x11x2.5 mm;8ohm;0.7W
+ENC_CH,TBD detented incremental encoder with push,1,channel,not-selected,shaft/thread/body/terminal TBD;hole7.3
+ENC_VOL,TBD smooth incremental encoder with push,1,volume-power,not-selected,shaft/thread/body/terminal TBD;hole7.3
+KNOB_CH,TBD purchased knob cap,1,channel-knob,user-purchases-not-in-CAD,old diameter18.8 reference only
+KNOB_VOL,TBD purchased knob cap,1,volume-knob,user-purchases-not-in-CAD,old diameter16 reference only
+PTT_SW,B3F-1000,1,PTT,candidate-for-fit-test,6x6x4.3 mm
+SMA,TBD panel SMA with cable,1,RF,not-selected,hole6.8 trial;nut/thread/anti-rotation TBD
+ANT,TBD 4G short antenna,1,RF,not-selected,bands/matching/efficiency TBD
+HARNESS,TBD JST SH mating wires and battery/module harness,1 set,interconnect,not-selected,length/gauge/pin1/polarity TBD
+FFC,TBD screen FPC extension/adaptor as required,TBD,display,not-selected,24pin;orientation/contact-side/bend TBD
+FASTENER,TBD M2/M1.6/M1.4 screws and washers,1 set,assembly,trial-sizes-only,see RevD assembly notes
+SOFT,TBD foam/silicone pads and removable adhesive,1 set,return/seal/retention,not-selected,"PTT return,tip pad,acoustic seal,insulation"
+CLIP,TBD removable belt clip,1,mechanical,not-designed-final,rear interface only

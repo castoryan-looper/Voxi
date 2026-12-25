@@ -11,7 +11,7 @@ cd ~/Voxi
 sudo systemctl stop voxi-update.timer 2>/dev/null || true
 # 避免旧 post-merge hook 在更新过程中重复部署
 git -c core.hooksPath=/dev/null pull --ff-only
-sudo bash deploy/space.sh
+sudo bash software/deploy/space.sh
 ```
 
 `space.sh` 默认只报告宿主磁盘、Docker 占用、全部容器（含停止的）、镜像与卷，不删除资源。重点查看 `df` 的剩余空间、`docker system df` 的 Images/Build Cache，以及旧 Codex 容器占用。
@@ -28,7 +28,7 @@ sudo docker builder prune -f --filter 'until=168h'
 
 ```bash
 cd ~/Voxi
-sudo bash deploy/bootstrap.sh 43.160.215.253
+sudo bash software/deploy/bootstrap.sh 43.160.215.253
 sudo curl --cacert /etc/voxi/tls/ca.crt https://43.160.215.253:9443/healthz
 sudo systemctl status voxi-update.timer --no-pager
 ```
@@ -46,7 +46,7 @@ sudo systemctl status voxi-update.timer --no-pager
 
 ```bash
 cd ~/Voxi
-sudo bash deploy/space.sh --clean-voxi
+sudo bash software/deploy/space.sh --clean-voxi
 ```
 
 不会自动清理旧 Codex：仅凭名称无法判断哪些镜像、容器层、挂载目录和卷仍有需要保留的数据。

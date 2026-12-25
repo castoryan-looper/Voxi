@@ -52,9 +52,9 @@ set +e
 cd ~/Voxi &&
 git fetch origin &&
 git merge --ff-only origin/main &&
-sudo python3 deploy/upgrade-pocket-agent.py &&
-sudo bash deploy/deploy.sh &&
-sudo bash deploy/check-agent.sh
+sudo python3 software/deploy/upgrade-pocket-agent.py &&
+sudo bash software/deploy/deploy.sh &&
+sudo bash software/deploy/check-agent.sh
 ```
 
 打开 `/admin/agent` 手动启用，默认 CH0 快问、CH1 Agent、CH2/CH3 未启用。先从后台提交一个小任务，再实测设备 PTT。旧 Pocket 不支持 `/voxi/agent` 时页面明确提示升级；原有语音路径仍可运行。

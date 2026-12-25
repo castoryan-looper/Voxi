@@ -7,7 +7,7 @@
 本机运行：
 
 ```powershell
-node tools/setup-server.mjs
+node software/tools/setup-server.mjs
 ```
 
 在桌面 Chrome 或 Edge 打开 **http://127.0.0.1:8788/**，点击“连接 USB 设备”，选择 ESP32 的串口。当前这台设备为 COM6。页面通过 Web Serial 直接读写设备，localhost 服务只提供静态页面，不接收 Wi-Fi 密码或设备令牌。
@@ -43,10 +43,10 @@ Wi-Fi 密码和设备令牌写入设备 NVS，读取配置只返回“是否已�
 ```powershell
 $env:PYTHONUTF8='1'
 $env:PYTHONIOENCODING='utf-8'
-python -m platformio run --project-dir firmware-c6 --target upload --upload-port COM6
+python -m platformio run --project-dir software/firmware --target upload --upload-port COM6
 ```
 
-Windows 使用 Python 3.12 环境中的 PlatformIO。UTF-8 环境变量避免烧录进度条触发 GBK 编码错误。新固件在预构建步骤把 gateway/setup.html 嵌入设备，生成的 setup_page.h 不提交 Git。正常升级不主动清除 voxi-radio 配置；不要执行整片擦除，否则需重新设置。
+Windows 使用 Python 3.12 环境中的 PlatformIO。UTF-8 环境变量避免烧录进度条触发 GBK 编码错误。新固件在预构建步骤把 software/gateway/setup.html 嵌入设备，生成的 setup_page.h 不提交 Git。正常升级不主动清除 voxi-radio 配置；不要执行整片擦除，否则需重新设置。
 
 
 2026-11-21: Official Voxi cloud now supplies its public root CA automatically.

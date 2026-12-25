@@ -1,0 +1,35 @@
+{
+  "parts_against_parts": [],
+  "PCB_against_parts": [],
+  "PCB_components_against_parts": [],
+  "cartridge_payload_against_cartridge": [],
+  "insertion_samples": {
+    "0": [],
+    "0.2": [],
+    "1": [],
+    "2": [],
+    "3.5": [],
+    "5": [],
+    "8": [],
+    "12": [],
+    "17": [],
+    "23": [],
+    "32": []
+  },
+  "PTT_press": {
+    "0": [],
+    "0.2": [],
+    "0.4": [],
+    "0.65": []
+  },
+  "encoder_and_sma_access": [],
+  "ptt_nominal_mm": {
+    "shell_stop": 0.65,
+    "pad_gap": 0.15,
+    "remaining_input_after_gap": 0.5
+  },
+  "export": {
+    "production_prototype_parts": 6,
+    "optional_fit_gauges": 4
+  }
+}

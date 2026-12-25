@@ -1,11 +1,11 @@
 FROM node:22-alpine
 LABEL io.voxi.project="voxi"
 WORKDIR /app
-COPY gateway/package*.json ./
+COPY software/gateway/package*.json ./
 RUN npm ci --omit=dev && npm cache clean --force
-COPY gateway/*.mjs gateway/voxi-cloud-trust.json ./
-COPY gateway/*.html gateway/*.css gateway/radio-schematic.svg gateway/connection-marks.svg gateway/connection-marks.LICENSE ./
-COPY gateway/voxi-openclaw.py gateway/voxi-context-sync.py ./
+COPY software/gateway/*.mjs software/gateway/voxi-cloud-trust.json ./
+COPY software/gateway/*.html software/gateway/*.css software/gateway/radio-schematic.svg software/gateway/connection-marks.svg software/gateway/connection-marks.LICENSE ./
+COPY software/gateway/voxi-openclaw.py software/gateway/voxi-context-sync.py ./
 RUN mkdir /state && chown node:node /state
 RUN node --test
 ARG REVISION=dev

@@ -2,5 +2,5 @@
 set -euo pipefail
 root=$(git rev-parse --show-toplevel)
 if [[ -f /etc/voxi/gateway.env ]]; then
-  bash "$root/deploy/deploy.sh" --no-pull
+  bash "$root/software/deploy/deploy.sh" --no-pull
 fi

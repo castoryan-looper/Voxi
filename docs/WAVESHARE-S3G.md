@@ -1,22 +1,22 @@
 # 微雪 ESP32-S3-ePaper-1.54G（四彩屏）
 
-支持目标是 **ESP32-S3-ePaper-1.54G / ESP32-S3-ePaper-1.54G-EN**，不是黑白版1.54，也不是最早 firmware/ 外接I2S音频原型。
+支持目标是 **ESP32-S3-ePaper-1.54G / ESP32-S3-ePaper-1.54G-EN**，不是黑白版1.54，也不是最早 software/legacy/firmware-s3-external/ 外接I2S音频原型。
 
 官方资料：https://docs.waveshare.com/ESP32-S3-ePaper-1.54G
-引脚及命令驱动参考厂商仓库55eb1278f482c0cfd1e0cba5611a4132022eea48；移植驱动位于firmware-c6/lib/s3g_epaper/，保留原许可声明。
+引脚及命令驱动参考厂商仓库55eb1278f482c0cfd1e0cba5611a4132022eea48；移植驱动位于software/firmware/lib/s3g_epaper/，保留原许可声明。
 
 ## 构建与烧录
 
-共用firmware-c6源码，以构建环境区分硬件，默认环境仍为C6。S3G使用8MB Flash / OPI 8MB PSRAM；分区表为partitions-s3g.csv，保留NVS 0x9000/0x6000和PHY 0xf000，应用从0x10000开始4MB，storage从0x410000到0x800000。不刷入会覆盖NVS的boot_app0.bin。
+共用software/firmware源码，以构建环境区分硬件，默认环境仍为C6。S3G使用8MB Flash / OPI 8MB PSRAM；分区表为partitions-s3g.csv，保留NVS 0x9000/0x6000和PHY 0xf000，应用从0x10000开始4MB，storage从0x410000到0x800000。不刷入会覆盖NVS的boot_app0.bin。
 
 在仓库根目录，用Python 3.10至3.13的PlatformIO执行：
 
 ```powershell
 $env:PYTHONUTF8='1'
 $env:PYTHONIOENCODING='utf-8'
-python -m platformio run -d firmware-c6 -e waveshare_s3g
+python -m platformio run -d software/firmware -e waveshare_s3g
 # 替换COMxx为实际S3串口；不要把仍连接的C6串口直接用于此命令。
-python -m platformio run -d firmware-c6 -e waveshare_s3g -t upload --upload-port COMxx
+python -m platformio run -d software/firmware -e waveshare_s3g -t upload --upload-port COMxx
 ```
 
 本工作区已配置的环境也可用 `.\.venv-pio\Scripts\python.exe` 代替python。只编译C6用 `-e waveshare_c6`。已有的旧config.h若包含C6固定引脚，不要跨板复用；无config.h时默认配置会按环境选择正确引脚。

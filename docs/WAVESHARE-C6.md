@@ -1,6 +1,6 @@
 # 微雪 ESP32-C6-ePaper-1.54 硬件适配
 
-当前固件入口：`firmware-c6/`。旧 `firmware/` 仍是 S3 外接 I2S 音频版本，**不能刷到 C6**。
+当前固件入口：`software/firmware/`。旧 `software/legacy/firmware-s3-external/` 仍是 S3 外接 I2S 音频版本，**不能刷到 C6**。
 
 核对依据：微雪[产品文档](https://docs.waveshare.com/ESP32-C6-ePaper-1.54)、[官方示例](https://github.com/waveshareteam/ESP32-C6-ePaper-1.54)提交 `c4c47b6a8001f9daa50b38912393c158371e03be` 的原理图、Arduino 音频配置及 ESP-IDF `codec_board/board_cfg.txt`。Arduino 示例中的 board_cfg 缺少 C6 条目，因此按官方 IDF 的 C6 条目核对音频引脚，不复用 S3 条目。
 
@@ -39,9 +39,9 @@ py -3.12 -m venv .venv
 # 不需要预填 config.h；烧录后通过 USB 网页配置网络与云端连接
 $env:PYTHONUTF8='1'
 $env:PYTHONIOENCODING='utf-8'
-.\.venv\Scripts\python.exe -m platformio run --project-dir firmware-c6
-.\.venv\Scripts\python.exe -m platformio run --project-dir firmware-c6 --target upload
-.\.venv\Scripts\python.exe -m platformio device monitor --project-dir firmware-c6
+.\.venv\Scripts\python.exe -m platformio run --project-dir software/firmware
+.\.venv\Scripts\python.exe -m platformio run --project-dir software/firmware --target upload
+.\.venv\Scripts\python.exe -m platformio device monitor --project-dir software/firmware
 ```
 
 板型使用通用 C6 DevKitC 定义，覆盖 Flash 为板载 16MB，分配 4MB factory 应用分区；硬件引脚由本项目板级驱动指定。先 USB 供电联调，接好板载扬声器接口，从保守音量开始。编译成功不代表已经验证板载电源、电池续航、左右槽、屏幕与真实语音延迟。

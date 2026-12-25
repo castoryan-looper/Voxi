@@ -3,3 +3,20 @@
 .githooks/* text eol=lf
 *.service text eol=lf
 *.timer text eol=lf
+
+# Preserve imported engineering source bytes for the handoff manifest.
+*.md text eol=lf
+hardware/pcb/voxi-dev-v0.6/** -text -whitespace
+hardware/pcb/review/** -text -whitespace
+hardware/pcb/previews/** -text
+hardware/reference/** -text
+mechanical/rev-d/** -text -whitespace
+design/** -text
+*.step binary
+*.stl binary
+*.glb binary
+*.pdf binary
+*.eprj3 binary
+*.epcb2 binary
+*.esch2 binary
+*.epan2 binary

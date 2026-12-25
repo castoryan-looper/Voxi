@@ -14,7 +14,7 @@ thread/start 的 developerInstructions 全文为：
 
 会话设置：ephemeral=true，sandbox=read-only，includeStartupContext=false，clientManagedHandoffs=true，语音版本v3，voice=cove。四频道呼号分别为营地一号：沉稳值守员、巡逻二号：干练的搭档、夜航三号：安静的老朋友、探索四号：好奇的队友。
 
-以上为仓库基线中项目发送的全部提示词字段，不是线上容器实读，不包含服务提供方内部指令。Voxi gateway/radio.mjs 的长版本说明用于 openai 模式，不是当前 Pocket 后端使用的提示词。
+以上为仓库基线中项目发送的全部提示词字段，不是线上容器实读，不包含服务提供方内部指令。Voxi software/gateway/radio.mjs 的长版本说明用于 openai 模式，不是当前 Pocket 后端使用的提示词。
 
 ## 本地修复（尚未部署）
 
