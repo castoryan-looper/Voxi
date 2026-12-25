@@ -6,6 +6,14 @@ on:
 permissions:
   contents: read
 jobs:
+  handoff:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/handoff/check_handoff.py
   gateway:
     runs-on: ubuntu-latest
     steps:
@@ -14,14 +22,14 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: gateway/package-lock.json
+          cache-dependency-path: software/gateway/package-lock.json
       - run: npm ci && npm test
-        working-directory: gateway
-      - run: node --test deploy/runtime-key.test.mjs
-      - run: for script in deploy/*.sh .githooks/post-merge; do bash -n "$script"; done
-      - run: node --test deploy/*.test.mjs
-      - run: python3 -m unittest discover -s tools -p test_upgrade_pocket_agent.py -v
-      - run: python3 -m unittest discover -s tools -p test_openclaw_connector.py -v
+        working-directory: software/gateway
+      - run: node --test software/deploy/runtime-key.test.mjs
+      - run: for script in software/deploy/*.sh .githooks/post-merge; do bash -n "$script"; done
+      - run: node --test software/deploy/*.test.mjs
+      - run: python3 -m unittest discover -s software/tools -p test_upgrade_pocket_agent.py -v
+      - run: python3 -m unittest discover -s software/tools -p test_openclaw_connector.py -v
       - run: docker build -t voxi-gateway:ci .
       - run: |
           mkdir -p /tmp/tls
@@ -39,12 +47,12 @@ jobs:
           sudo install -d /etc/voxi
           printf 'DEVICE_TOKEN=ci-only-token\nMODE=mock\n' | sudo tee /etc/voxi/gateway.env >/dev/null
           printf 'VOXI_HTTPS_PORT=9443\n' | sudo tee /etc/voxi/deploy.env >/dev/null
-          sudo bash deploy/make-tls.sh 127.0.0.1
+          sudo bash software/deploy/make-tls.sh 127.0.0.1
           sudo git config --global --add safe.directory "$PWD"
-          sudo bash deploy/deploy.sh --no-pull
+          sudo bash software/deploy/deploy.sh --no-pull
           docker rm -f voxi-test
           sudo curl --retry 5 --retry-delay 1 --retry-all-errors --fail --cacert /etc/voxi/tls/ca.crt https://127.0.0.1:9443/healthz
-          sudo bash deploy/deploy.sh --no-pull
+          sudo bash software/deploy/deploy.sh --no-pull
   firmware:
     runs-on: ubuntu-latest
     steps:
@@ -53,23 +61,23 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install platformio==6.2.0
-      - run: cp firmware-c6/include/config.example.h firmware-c6/include/config.h
-      - run: g++ -std=c++17 tools/test_ptt_hold.cpp -o /tmp/voxi-ptt && /tmp/voxi-ptt
-      - run: g++ -std=c++17 tools/test_output_gain.cpp -o /tmp/voxi-output && /tmp/voxi-output
-      - run: g++ -std=c++17 tools/test_playback_gate.cpp -o /tmp/voxi-playback && /tmp/voxi-playback
-      - run: g++ -std=c++17 tools/test_playback_envelope.cpp -o /tmp/voxi-envelope && /tmp/voxi-envelope
-      - run: g++ -std=c++17 tools/test_radio_squelch.cpp -o /tmp/voxi-squelch && /tmp/voxi-squelch
-      - run: g++ -std=c++17 tools/test_upload_recovery.cpp -o /tmp/voxi-recovery && /tmp/voxi-recovery
-      - run: g++ -std=c++17 tools/test_amoled_controls.cpp -o /tmp/voxi-touch && /tmp/voxi-touch
-      - run: g++ -std=c++17 tools/test_opus_reply.cpp -o /tmp/voxi-opus && /tmp/voxi-opus
-      - run: g++ -std=c++17 tools/test_standby.cpp -o /tmp/voxi-standby && /tmp/voxi-standby
-      - run: g++ -std=c++17 tools/test_minicam_controls.cpp -o /tmp/voxi-minicam && /tmp/voxi-minicam
-      - run: g++ -std=c++17 tools/test_cellular_protocol.cpp -o /tmp/voxi-cellular && /tmp/voxi-cellular
-      - run: g++ -std=c++17 tools/test_taiji_encoder.cpp -o /tmp/voxi-taiji-encoder && /tmp/voxi-taiji-encoder
-      - run: python tools/test_flash_layout.py
-      - run: pio run --project-dir firmware-c6 -e waveshare_c6
-      - run: pio run --project-dir firmware-c6 -e waveshare_s3g
-      - run: pio run --project-dir firmware-c6 -e waveshare_amoled18_v2
-      - run: pio run --project-dir firmware-c6 -e zhengchen_minicam_20
-      - run: pio run --project-dir firmware-c6 -e zhengchen_minicam_20_gpio11_ptt
-      - run: pio run --project-dir firmware-c6 -e taiji_knob32
+      - run: cp software/firmware/include/config.example.h software/firmware/include/config.h
+      - run: g++ -std=c++17 software/tools/test_ptt_hold.cpp -o /tmp/voxi-ptt && /tmp/voxi-ptt
+      - run: g++ -std=c++17 software/tools/test_output_gain.cpp -o /tmp/voxi-output && /tmp/voxi-output
+      - run: g++ -std=c++17 software/tools/test_playback_gate.cpp -o /tmp/voxi-playback && /tmp/voxi-playback
+      - run: g++ -std=c++17 software/tools/test_playback_envelope.cpp -o /tmp/voxi-envelope && /tmp/voxi-envelope
+      - run: g++ -std=c++17 software/tools/test_radio_squelch.cpp -o /tmp/voxi-squelch && /tmp/voxi-squelch
+      - run: g++ -std=c++17 software/tools/test_upload_recovery.cpp -o /tmp/voxi-recovery && /tmp/voxi-recovery
+      - run: g++ -std=c++17 software/tools/test_amoled_controls.cpp -o /tmp/voxi-touch && /tmp/voxi-touch
+      - run: g++ -std=c++17 software/tools/test_opus_reply.cpp -o /tmp/voxi-opus && /tmp/voxi-opus
+      - run: g++ -std=c++17 software/tools/test_standby.cpp -o /tmp/voxi-standby && /tmp/voxi-standby
+      - run: g++ -std=c++17 software/tools/test_minicam_controls.cpp -o /tmp/voxi-minicam && /tmp/voxi-minicam
+      - run: g++ -std=c++17 software/tools/test_cellular_protocol.cpp -o /tmp/voxi-cellular && /tmp/voxi-cellular
+      - run: g++ -std=c++17 software/tools/test_taiji_encoder.cpp -o /tmp/voxi-taiji-encoder && /tmp/voxi-taiji-encoder
+      - run: python software/tools/test_flash_layout.py
+      - run: pio run --project-dir software/firmware -e waveshare_c6
+      - run: pio run --project-dir software/firmware -e waveshare_s3g
+      - run: pio run --project-dir software/firmware -e waveshare_amoled18_v2
+      - run: pio run --project-dir software/firmware -e zhengchen_minicam_20
+      - run: pio run --project-dir software/firmware -e zhengchen_minicam_20_gpio11_ptt
+      - run: pio run --project-dir software/firmware -e taiji_knob32

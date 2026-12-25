@@ -1,0 +1,588 @@
+{
+  "schema_version": 1,
+  "assembled_on": "2026-12-25",
+  "repository": "https://github.com/castoryan-looper/Voxi",
+  "software_base_commit": "87419cd59bc60e7d085f262bc1d9ba14357e261d",
+  "pcb_revision": "voxi-dev-v0.6-NOT-FOR-FAB",
+  "mechanical_revision": "RevD-print-prototype",
+  "source_archive": {
+    "filename": "Voxi-PCB-AI交接资料包.zip",
+    "sha256": "2a44ce965a65524dcdabc4c8a03853161b3a032f319ae7fa3b64190f423c09db"
+  },
+  "imported_files": [
+    {
+      "path": "mechanical/rev-d/OPTIONAL_FIT_GAUGES/A01_SMA_test.step",
+      "source": "outputs\\Voxi_Talk_27_RevD\\OPTIONAL_FIT_GAUGES\\A01_SMA_test.step",
+      "role": "current-print-prototype",
+      "bytes": 10855,
+      "sha256": "68515e0cac802a139e2fa3e7a815cc31fb8a063f517989159477939521f269b1"
+    },
+    {
+      "path": "mechanical/rev-d/OPTIONAL_FIT_GAUGES/A01_SMA_test.stl",
+      "source": "outputs\\Voxi_Talk_27_RevD\\OPTIONAL_FIT_GAUGES\\A01_SMA_test.stl",
+      "role": "current-print-prototype",
+      "bytes": 46084,
+      "sha256": "d0b62edfd23f6b4129b2b0d13d888f1669c70ef84d2bf3d1a2e4d46b813a61df"
+    },
+    {
+      "path": "mechanical/rev-d/OPTIONAL_FIT_GAUGES/A02_PCB_fit.step",
+      "source": "outputs\\Voxi_Talk_27_RevD\\OPTIONAL_FIT_GAUGES\\A02_PCB_fit.step",
+      "role": "current-print-prototype",
+      "bytes": 29756,
+      "sha256": "7bb36d7917ef69b4d1cd81d15cba58f5c0250c989eed4570e267cb1b62607c97"
+    },
+    {
+      "path": "mechanical/rev-d/OPTIONAL_FIT_GAUGES/A02_PCB_fit.stl",
+      "source": "outputs\\Voxi_Talk_27_RevD\\OPTIONAL_FIT_GAUGES\\A02_PCB_fit.stl",
+      "role": "current-print-prototype",
+      "bytes": 1484,
+      "sha256": "5b9dce908bafe8caef806a027b961798178453d14e80a377f34857c1ad047724"
+    },
+    {
+      "path": "mechanical/rev-d/OPTIONAL_FIT_GAUGES/A03_display_fit.step",
+      "source": "outputs\\Voxi_Talk_27_RevD\\OPTIONAL_FIT_GAUGES\\A03_display_fit.step",
+      "role": "current-print-prototype",
+      "bytes": 15636,
+      "sha256": "3ddc55b72b89f741da68cb0d477e743e3a8e01399f4f1f3c778021e3000dd920"
+    },
+    {
+      "path": "mechanical/rev-d/OPTIONAL_FIT_GAUGES/A03_display_fit.stl",
+      "source": "outputs\\Voxi_Talk_27_RevD\\OPTIONAL_FIT_GAUGES\\A03_display_fit.stl",
+      "role": "current-print-prototype",
+      "bytes": 684,
+      "sha256": "f8387f33eda33c7f2bf55692d9af02f49fd7dc0214390ea1b485f9bba877b408"
+    },
+    {
+      "path": "mechanical/rev-d/OPTIONAL_FIT_GAUGES/A04_front_window_fit.step",
+      "source": "outputs\\Voxi_Talk_27_RevD\\OPTIONAL_FIT_GAUGES\\A04_front_window_fit.step",
+      "role": "current-print-prototype",
+      "bytes": 30996,
+      "sha256": "f9d423c35c077758246d47c2582f16d5ca56426a8030ac8bb44a6960b318f5ba"
+    },
+    {
+      "path": "mechanical/rev-d/OPTIONAL_FIT_GAUGES/A04_front_window_fit.stl",
+      "source": "outputs\\Voxi_Talk_27_RevD\\OPTIONAL_FIT_GAUGES\\A04_front_window_fit.stl",
+      "role": "current-print-prototype",
+      "bytes": 23884,
+      "sha256": "9aed45ee26fff69d60e16e858571d489379248d28e4e8cb9f8342f37c4b673f3"
+    },
+    {
+      "path": "mechanical/rev-d/REFERENCE/PTT_compliant_pad.step",
+      "source": "outputs\\Voxi_Talk_27_RevD\\REFERENCE\\PTT_compliant_pad.step",
+      "role": "current-print-prototype",
+      "bytes": 5870,
+      "sha256": "9ba8b9250bbb64e48ec97912ef325bb691001ba6c007e7977752c468abf6c9d5"
+    },
+    {
+      "path": "mechanical/rev-d/REFERENCE/PTT_switch_body.step",
+      "source": "outputs\\Voxi_Talk_27_RevD\\REFERENCE\\PTT_switch_body.step",
+      "role": "current-print-prototype",
+      "bytes": 15675,
+      "sha256": "51e230b1a3d742a02e691165296a1a716a79a16c878e1e18ac611a4bdb16b24e"
+    },
+    {
+      "path": "mechanical/rev-d/REFERENCE/PTT_switch_plunger.step",
+      "source": "outputs\\Voxi_Talk_27_RevD\\REFERENCE\\PTT_switch_plunger.step",
+      "role": "current-print-prototype",
+      "bytes": 5861,
+      "sha256": "ed99f9823cc0166ae879934553643ee6a8e2208b0a9af0a61581f48c799b4f16"
+    },
+    {
+      "path": "mechanical/rev-d/REFERENCE/R01_battery.step",
+      "source": "outputs\\Voxi_Talk_27_RevD\\REFERENCE\\R01_battery.step",
+      "role": "current-print-prototype",
+      "bytes": 15603,
+      "sha256": "54b24c053e1afefb64178c014f4fc45afdc1f369508b75c755fca7ffdb6f5f11"
+    },
+    {
+      "path": "mechanical/rev-d/REFERENCE/R02_ml307.step",
+      "source": "outputs\\Voxi_Talk_27_RevD\\REFERENCE\\R02_ml307.step",
+      "role": "current-print-prototype",
+      "bytes": 15556,
+      "sha256": "3f3619a216c204073f7d01caf5709d1b00e904308ec3d5712e9d81f47405654b"
+    },
+    {
+      "path": "mechanical/rev-d/REFERENCE/R03_speaker.step",
+      "source": "outputs\\Voxi_Talk_27_RevD\\REFERENCE\\R03_speaker.step",
+      "role": "current-print-prototype",
+      "bytes": 31771,
+      "sha256": "e7e0c250954a91686cb0febffe2e92589b4ee2dda51b3a7c79be144729616d23"
+    },
+    {
+      "path": "mechanical/rev-d/REFERENCE/R07_sma_cable_body.step",
+      "source": "outputs\\Voxi_Talk_27_RevD\\REFERENCE\\R07_sma_cable_body.step",
+      "role": "current-print-prototype",
+      "bytes": 5764,
+      "sha256": "258303f32a8b6e68cfe5da05f8157dc587a9dcd99dcb357b7c30b0fe348ba801"
+    },
+    {
+      "path": "mechanical/rev-d/REFERENCE/R08_discrete_power_switch.step",
+      "source": "outputs\\Voxi_Talk_27_RevD\\REFERENCE\\R08_discrete_power_switch.step",
+      "role": "current-print-prototype",
+      "bytes": 15583,
+      "sha256": "9b226dcf000a26fea573567447456a53e6e775a800559332e9a2e5098fec0d42"
+    },
+    {
+      "path": "mechanical/rev-d/REFERENCE/R11_mic_gasket.step",
+      "source": "outputs\\Voxi_Talk_27_RevD\\REFERENCE\\R11_mic_gasket.step",
+      "role": "current-print-prototype",
+      "bytes": 10551,
+      "sha256": "8c63634f646485b04a6be73d6ac0880d8151cc8cc828e5e257489c8b41edb0cf"
+    },
+    {
+      "path": "mechanical/rev-d/REFERENCE/R13_display_fpc_exit.step",
+      "source": "outputs\\Voxi_Talk_27_RevD\\REFERENCE\\R13_display_fpc_exit.step",
+      "role": "current-print-prototype",
+      "bytes": 15548,
+      "sha256": "cb4367258d86470defb95cdd810b352156ecc878a6a6bc6a6ad10c3dcaa3c1bf"
+    },
+    {
+      "path": "mechanical/rev-d/RevD_打印与装配说明.md",
+      "source": "outputs\\Voxi_Talk_27_RevD\\RevD_打印与装配说明.md",
+      "role": "current-print-prototype",
+      "bytes": 5665,
+      "sha256": "c9f7113576d8da09ae3e51c71733c75aa59527a7d5ac85dfaeab4a5912b568b1"
+    },
+    {
+      "path": "mechanical/rev-d/SOURCE/voxi27_mechanical.py",
+      "source": "outputs\\Voxi_Talk_27_RevD\\SOURCE\\voxi27_mechanical.py",
+      "role": "current-print-prototype",
+      "bytes": 10274,
+      "sha256": "5bb702ba7c1637b808064402c912dd136db12d313c7d2280c6b8fae8c827186d"
+    },
+    {
+      "path": "mechanical/rev-d/SOURCE/voxi27_pcb_geometry.json",
+      "source": "outputs\\Voxi_Talk_27_RevD\\SOURCE\\voxi27_pcb_geometry.json",
+      "role": "current-print-prototype",
+      "bytes": 45095,
+      "sha256": "06b9004b0f121cc321b758758b4a64b151178ec4d9c767a627fde7b5e2824586"
+    },
+    {
+      "path": "mechanical/rev-d/SOURCE/voxi27_revc.py",
+      "source": "outputs\\Voxi_Talk_27_RevD\\SOURCE\\voxi27_revc.py",
+      "role": "current-print-prototype",
+      "bytes": 17109,
+      "sha256": "31a0e944ee24e8a8f1cea31059401941dc9a2c5ad4746106df17099742efe598"
+    },
+    {
+      "path": "mechanical/rev-d/SOURCE/voxi27_revd.py",
+      "source": "outputs\\Voxi_Talk_27_RevD\\SOURCE\\voxi27_revd.py",
+      "role": "current-print-prototype",
+      "bytes": 13479,
+      "sha256": "3ec61c60f7cb7f68781ed2f6ec46eab8f57b89236d66c8f7ce61d49e04616926"
+    },
+    {
+      "path": "mechanical/rev-d/STEP_parts/01_front_housing.step",
+      "source": "outputs\\Voxi_Talk_27_RevD\\STEP_parts\\01_front_housing.step",
+      "role": "current-print-prototype",
+      "bytes": 937326,
+      "sha256": "3dc321c40288e2c2d4d28aa98d03d9fbe08efda748ce769af9679299adf4faa7"
+    },
+    {
+      "path": "mechanical/rev-d/STEP_parts/02_rear_cover.step",
+      "source": "outputs\\Voxi_Talk_27_RevD\\STEP_parts\\02_rear_cover.step",
+      "role": "current-print-prototype",
+      "bytes": 143896,
+      "sha256": "c637f6dd9982177c87d45ae15dbbb00ce36d683627f974730d28ba77f98cd024"
+    },
+    {
+      "path": "mechanical/rev-d/STEP_parts/03_one_piece_cartridge.step",
+      "source": "outputs\\Voxi_Talk_27_RevD\\STEP_parts\\03_one_piece_cartridge.step",
+      "role": "current-print-prototype",
+      "bytes": 1443297,
+      "sha256": "0cf9e3a10603d6c3c781084d2b49878f688d3432e71c22753c0f37282cdb3a33"
+    },
+    {
+      "path": "mechanical/rev-d/STEP_parts/04_ptt_paddle.step",
+      "source": "outputs\\Voxi_Talk_27_RevD\\STEP_parts\\04_ptt_paddle.step",
+      "role": "current-print-prototype",
+      "bytes": 67712,
+      "sha256": "e56a418d2845c14667e9e6f78ea91e229dfcf8dbd45d99fd567fe3965686ab2e"
+    },
+    {
+      "path": "mechanical/rev-d/STEP_parts/05_top_SMA_encoder_mount.step",
+      "source": "outputs\\Voxi_Talk_27_RevD\\STEP_parts\\05_top_SMA_encoder_mount.step",
+      "role": "current-print-prototype",
+      "bytes": 50475,
+      "sha256": "121c408c36dce33bd6020c8ffaf68d0eb36147d3a6544a2403fd7b30e6af565b"
+    },
+    {
+      "path": "mechanical/rev-d/STEP_parts/06_side_encoder_mount.step",
+      "source": "outputs\\Voxi_Talk_27_RevD\\STEP_parts\\06_side_encoder_mount.step",
+      "role": "current-print-prototype",
+      "bytes": 38016,
+      "sha256": "38497e6608d9c45882b74712b661816d9cb617956854b9087564bf7fdf4ed6a7"
+    },
+    {
+      "path": "mechanical/rev-d/STL_print/01_front_housing.stl",
+      "source": "outputs\\Voxi_Talk_27_RevD\\STL_print\\01_front_housing.stl",
+      "role": "current-print-prototype",
+      "bytes": 509884,
+      "sha256": "d73a587302bac6c41da60a48406fab1af43aa3f78cbd96e4e4a99ea7ff35233b"
+    },
+    {
+      "path": "mechanical/rev-d/STL_print/02_rear_cover.stl",
+      "source": "outputs\\Voxi_Talk_27_RevD\\STL_print\\02_rear_cover.stl",
+      "role": "current-print-prototype",
+      "bytes": 259084,
+      "sha256": "19a4e1ae972bead14217692854fa9f3dd4b4d36da158fa2f255029a21d0a772f"
+    },
+    {
+      "path": "mechanical/rev-d/STL_print/03_one_piece_cartridge.stl",
+      "source": "outputs\\Voxi_Talk_27_RevD\\STL_print\\03_one_piece_cartridge.stl",
+      "role": "current-print-prototype",
+      "bytes": 301384,
+      "sha256": "5343e5b030bcb897bc05691322283b1355b58008dde5f0d099b2371a74fae526"
+    },
+    {
+      "path": "mechanical/rev-d/STL_print/04_ptt_paddle.stl",
+      "source": "outputs\\Voxi_Talk_27_RevD\\STL_print\\04_ptt_paddle.stl",
+      "role": "current-print-prototype",
+      "bytes": 207884,
+      "sha256": "0e54218ee0ab7ac93b7cb5e27340733a5c3e39c2507aeab0b8b36133aa38ee13"
+    },
+    {
+      "path": "mechanical/rev-d/STL_print/05_top_SMA_encoder_mount.stl",
+      "source": "outputs\\Voxi_Talk_27_RevD\\STL_print\\05_top_SMA_encoder_mount.stl",
+      "role": "current-print-prototype",
+      "bytes": 139884,
+      "sha256": "77b26e000d6614de275a97487c796b38c813269201705661c22c4bd541f9aed1"
+    },
+    {
+      "path": "mechanical/rev-d/STL_print/06_side_encoder_mount.stl",
+      "source": "outputs\\Voxi_Talk_27_RevD\\STL_print\\06_side_encoder_mount.stl",
+      "role": "current-print-prototype",
+      "bytes": 116284,
+      "sha256": "f5e513db47250882a9bb9f5b26b60782e4ab75471cd6780855ad8b487ec6de78"
+    },
+    {
+      "path": "mechanical/rev-d/verification.json",
+      "source": "outputs\\Voxi_Talk_27_RevD\\verification.json",
+      "role": "current-print-prototype",
+      "bytes": 661,
+      "sha256": "e33870ce6198a6a4885a92b6ed10ea9d67797e7d27a524fc05188f377adecc02"
+    },
+    {
+      "path": "mechanical/rev-d/Voxi_Talk_27_RevD.glb",
+      "source": "outputs\\Voxi_Talk_27_RevD\\Voxi_Talk_27_RevD.glb",
+      "role": "current-print-prototype",
+      "bytes": 1322556,
+      "sha256": "5c4fcd081167889f974fd374bef066732061111a98ca151c31c6fca27fdb61fa"
+    },
+    {
+      "path": "mechanical/rev-d/Voxi_Talk_27_RevD_Assembly.step",
+      "source": "outputs\\Voxi_Talk_27_RevD\\Voxi_Talk_27_RevD_Assembly.step",
+      "role": "current-print-prototype",
+      "bytes": 2732062,
+      "sha256": "c208ac461cee286eb35aeb86eab542650497df1b6d9c53278438a33f9472d2f9"
+    },
+    {
+      "path": "mechanical/rev-d/Voxi_Talk_RevD_Cartridge_PTT.png",
+      "source": "outputs\\Voxi_Talk_27_RevD\\Voxi_Talk_RevD_Cartridge_PTT.png",
+      "role": "current-print-prototype",
+      "bytes": 102597,
+      "sha256": "3f3a739aef89473386da160ff17758c82d4d9ff032de9c571249c6c9d2672401"
+    },
+    {
+      "path": "hardware/pcb/voxi-dev-v0.6/design/v06-charge-native-receipt.json",
+      "source": "work\\pcb_handoff\\native_files\\design\\v06-charge-native-receipt.json",
+      "role": "native-pcb-NOT-FOR-FAB",
+      "bytes": 1865,
+      "sha256": "f7adfa51050af8e33aa687656efd5dc3e59fc463e4709f2c7b0926bd7d517e2e"
+    },
+    {
+      "path": "hardware/pcb/voxi-dev-v0.6/design/v06-reopened-check.json",
+      "source": "work\\pcb_handoff\\native_files\\design\\v06-reopened-check.json",
+      "role": "native-pcb-NOT-FOR-FAB",
+      "bytes": 19007,
+      "sha256": "35bf3575f52619bcd09f408a3ada4fab8718d809d6989a0a8743af1558f8a83d"
+    },
+    {
+      "path": "hardware/pcb/voxi-dev-v0.6/design/v06-tune-native-receipt.json",
+      "source": "work\\pcb_handoff\\native_files\\design\\v06-tune-native-receipt.json",
+      "role": "native-pcb-NOT-FOR-FAB",
+      "bytes": 546,
+      "sha256": "64fcf82e242d6076e9556d51ae2fd2a0656a6f1b8f79956a29c53d08e63957a9"
+    },
+    {
+      "path": "hardware/pcb/voxi-dev-v0.6/design/v06-usb-pathlength-audit.json",
+      "source": "work\\pcb_handoff\\native_files\\design\\v06-usb-pathlength-audit.json",
+      "role": "native-pcb-NOT-FOR-FAB",
+      "bytes": 2214,
+      "sha256": "9c5ae6ea0acbc44e95181454292ee24b13e560485103fa61d20f0b3b41287cf7"
+    },
+    {
+      "path": "hardware/pcb/voxi-dev-v0.6/docs/usb-length-repair-v0.6.md",
+      "source": "work\\pcb_handoff\\native_files\\docs\\usb-length-repair-v0.6.md",
+      "role": "native-pcb-NOT-FOR-FAB",
+      "bytes": 2260,
+      "sha256": "fec2dfa4d9e7fe0d4a0698bbcca7178a08709813184fbc428eb55933a6c7e4c7"
+    },
+    {
+      "path": "hardware/pcb/voxi-dev-v0.6/eda/voxi-dev/eprj3-intro.md",
+      "source": "work\\pcb_handoff\\native_files\\eda\\voxi-dev\\eprj3-intro.md",
+      "role": "native-pcb-NOT-FOR-FAB",
+      "bytes": 5976,
+      "sha256": "aa51d38bb0c3cc0fe8270da65b63f16a3ee905c601212724ddbd289d5e06529b"
+    },
+    {
+      "path": "hardware/pcb/voxi-dev-v0.6/eda/voxi-dev/panel/Panel1.epan2",
+      "source": "work\\pcb_handoff\\native_files\\eda\\voxi-dev\\panel\\Panel1.epan2",
+      "role": "native-pcb-NOT-FOR-FAB",
+      "bytes": 256,
+      "sha256": "c693124d3e7329f523ddf7e45bc533eecd2026dba046e857aafdef5b1cf15078"
+    },
+    {
+      "path": "hardware/pcb/voxi-dev-v0.6/eda/voxi-dev/pcb/PCB1.epcb2",
+      "source": "work\\pcb_handoff\\native_files\\eda\\voxi-dev\\pcb\\PCB1.epcb2",
+      "role": "native-pcb-NOT-FOR-FAB",
+      "bytes": 2517304,
+      "sha256": "b7a4bd8371e9db289bc08cd26a8af910858a0c32384a0d01deb25ba5337e7dd6"
+    },
+    {
+      "path": "hardware/pcb/voxi-dev-v0.6/eda/voxi-dev/sch/Schematic1/01-MCU-USB.esch2",
+      "source": "work\\pcb_handoff\\native_files\\eda\\voxi-dev\\sch\\Schematic1\\01-MCU-USB.esch2",
+      "role": "native-pcb-NOT-FOR-FAB",
+      "bytes": 838774,
+      "sha256": "f9a3e547b9060d415002f2fe46bc03bffc1d5800c91bbe1f159d38f96005e75a"
+    },
+    {
+      "path": "hardware/pcb/voxi-dev-v0.6/eda/voxi-dev/sch/Schematic1/02-Power-Battery.esch2",
+      "source": "work\\pcb_handoff\\native_files\\eda\\voxi-dev\\sch\\Schematic1\\02-Power-Battery.esch2",
+      "role": "native-pcb-NOT-FOR-FAB",
+      "bytes": 839540,
+      "sha256": "bbd15339846d8eb37cd3817899343c89f1c31122082743b3c1e87fb39d49bfd0"
+    },
+    {
+      "path": "hardware/pcb/voxi-dev-v0.6/eda/voxi-dev/sch/Schematic1/02B-Regulators.esch2",
+      "source": "work\\pcb_handoff\\native_files\\eda\\voxi-dev\\sch\\Schematic1\\02B-Regulators.esch2",
+      "role": "native-pcb-NOT-FOR-FAB",
+      "bytes": 661053,
+      "sha256": "ea71d259b34359b30334251174a8c3ed0e4f47b5e8867727e1ebe2835ecd11ed"
+    },
+    {
+      "path": "hardware/pcb/voxi-dev-v0.6/eda/voxi-dev/sch/Schematic1/02C-Power-Control.esch2",
+      "source": "work\\pcb_handoff\\native_files\\eda\\voxi-dev\\sch\\Schematic1\\02C-Power-Control.esch2",
+      "role": "native-pcb-NOT-FOR-FAB",
+      "bytes": 421010,
+      "sha256": "6ccb5467c86339d9cc6027235007618030a1f11e7fb807804e4320884dacc975"
+    },
+    {
+      "path": "hardware/pcb/voxi-dev-v0.6/eda/voxi-dev/sch/Schematic1/03-Audio.esch2",
+      "source": "work\\pcb_handoff\\native_files\\eda\\voxi-dev\\sch\\Schematic1\\03-Audio.esch2",
+      "role": "native-pcb-NOT-FOR-FAB",
+      "bytes": 789410,
+      "sha256": "685c099e538612a36a0fff26eb1b772087af4f10930e8d182029e81792453e43"
+    },
+    {
+      "path": "hardware/pcb/voxi-dev-v0.6/eda/voxi-dev/sch/Schematic1/04-Display.esch2",
+      "source": "work\\pcb_handoff\\native_files\\eda\\voxi-dev\\sch\\Schematic1\\04-Display.esch2",
+      "role": "native-pcb-NOT-FOR-FAB",
+      "bytes": 625665,
+      "sha256": "8cae621b753f1deaab9f786db3575966380f76f1df8851adde2a935341edc309"
+    },
+    {
+      "path": "hardware/pcb/voxi-dev-v0.6/eda/voxi-dev/sch/Schematic1/05-ML307.esch2",
+      "source": "work\\pcb_handoff\\native_files\\eda\\voxi-dev\\sch\\Schematic1\\05-ML307.esch2",
+      "role": "native-pcb-NOT-FOR-FAB",
+      "bytes": 593257,
+      "sha256": "30e6bfec88b956969fae8d637b07ce16383f548bb22d00fe51b8714d3c461aa9"
+    },
+    {
+      "path": "hardware/pcb/voxi-dev-v0.6/eda/voxi-dev/sch/Schematic1/06-Controls.esch2",
+      "source": "work\\pcb_handoff\\native_files\\eda\\voxi-dev\\sch\\Schematic1\\06-Controls.esch2",
+      "role": "native-pcb-NOT-FOR-FAB",
+      "bytes": 447519,
+      "sha256": "85795330dd66ed8d1a2831d54aadd9f1a8e45c34014154495cbe14f2c5859834"
+    },
+    {
+      "path": "hardware/pcb/voxi-dev-v0.6/eda/voxi-dev/sch/Schematic1/Schematic1.ecfg",
+      "source": "work\\pcb_handoff\\native_files\\eda\\voxi-dev\\sch\\Schematic1\\Schematic1.ecfg",
+      "role": "native-pcb-NOT-FOR-FAB",
+      "bytes": 758,
+      "sha256": "1a7e51b35b63725fbb641ab2cef5fc480486cccd70fd7809fae02f095f3c8ab7"
+    },
+    {
+      "path": "hardware/pcb/voxi-dev-v0.6/eda/voxi-dev/voxi-dev.eprj3",
+      "source": "work\\pcb_handoff\\native_files\\eda\\voxi-dev\\voxi-dev.eprj3",
+      "role": "native-pcb-NOT-FOR-FAB",
+      "bytes": 4381,
+      "sha256": "ef54088289b65ba4f5153d68e04225f41b430b7b7080b3639534df39d5e0ae39"
+    },
+    {
+      "path": "hardware/pcb/voxi-dev-v0.6/native-source-sha256.json",
+      "source": "work\\pcb_handoff\\native_files\\native-source-sha256.json",
+      "role": "native-pcb-NOT-FOR-FAB",
+      "bytes": 1336,
+      "sha256": "b048e345cbd82321c94e9e20f232e83a60404d501f821037303db3903a74052c"
+    },
+    {
+      "path": "hardware/pcb/voxi-dev-v0.6/NOT-FOR-FAB.txt",
+      "source": "work\\pcb_handoff\\native_files\\NOT-FOR-FAB.txt",
+      "role": "native-pcb-NOT-FOR-FAB",
+      "bytes": 139,
+      "sha256": "a47ca06f6230565d9a43a2243bb517f2269bb03d927adbbb9e92245a97a11137"
+    },
+    {
+      "path": "hardware/pcb/review/usb-length-repair-v0.6.md",
+      "source": "work\\pcb_handoff\\review\\usb-length-repair-v0.6.md",
+      "role": "historical-review-evidence",
+      "bytes": 2260,
+      "sha256": "fec2dfa4d9e7fe0d4a0698bbcca7178a08709813184fbc428eb55933a6c7e4c7"
+    },
+    {
+      "path": "hardware/pcb/review/v06-final-native-snapshot.json",
+      "source": "work\\pcb_handoff\\review\\v06-final-native-snapshot.json",
+      "role": "historical-review-evidence",
+      "bytes": 1079494,
+      "sha256": "89d8d1a5c04f3eb93feed7e94344675ec74e7e7a9dbbc13338fd4b7efb612b7f"
+    },
+    {
+      "path": "hardware/pcb/review/v06-reopened-check.json",
+      "source": "work\\pcb_handoff\\review\\v06-reopened-check.json",
+      "role": "historical-review-evidence",
+      "bytes": 19007,
+      "sha256": "35bf3575f52619bcd09f408a3ada4fab8718d809d6989a0a8743af1558f8a83d"
+    },
+    {
+      "path": "hardware/pcb/review/v07-closeout-status.md",
+      "source": "work\\pcb_handoff\\review\\v07-closeout-status.md",
+      "role": "historical-review-evidence",
+      "bytes": 2082,
+      "sha256": "a37281c8b5ad148691ee09420e2fe4d41b484978aea1e96037aaf60d7632a48c"
+    },
+    {
+      "path": "hardware/pcb/review/v07-gerber-independent-review.md",
+      "source": "work\\pcb_handoff\\review\\v07-gerber-independent-review.md",
+      "role": "historical-review-evidence",
+      "bytes": 4766,
+      "sha256": "fd36edeadc25e9d0fa9580e351b05ba6b3e17e296fccadb572ade2ec1dbc7835"
+    },
+    {
+      "path": "hardware/pcb/review/v07-native-netlist-review.json",
+      "source": "work\\pcb_handoff\\review\\v07-native-netlist-review.json",
+      "role": "historical-review-evidence",
+      "bytes": 525180,
+      "sha256": "d4e619bfa92599da4b9019fbaeadbbd436e922d899d73e01f64ec3a73087192a"
+    },
+    {
+      "path": "hardware/pcb/review/v07-power-independent-review.md",
+      "source": "work\\pcb_handoff\\review\\v07-power-independent-review.md",
+      "role": "historical-review-evidence",
+      "bytes": 7231,
+      "sha256": "6d70316f763a8145967b7789ccdb01c098f4f6c73c330946bd71a8d2e254a402"
+    },
+    {
+      "path": "hardware/pcb/review/v07-power-path-audit.json",
+      "source": "work\\pcb_handoff\\review\\v07-power-path-audit.json",
+      "role": "historical-review-evidence",
+      "bytes": 6106,
+      "sha256": "aad3dddd1df944b7c623e5857c59ac2edf5e5be18db6e00ac1ddfe13a2bc9645"
+    },
+    {
+      "path": "hardware/pcb/review/v07-schematic-pcb-crosscheck.json",
+      "source": "work\\pcb_handoff\\review\\v07-schematic-pcb-crosscheck.json",
+      "role": "historical-review-evidence",
+      "bytes": 208,
+      "sha256": "17e3bb441368ed4fe3b423bc46b73a9baa179ac2127a432bd5a57c4b6263d730"
+    },
+    {
+      "path": "hardware/pcb/review/original-pcb-handoff.md",
+      "source": "work\\pcb_handoff\\Voxi-PCB-AI接手说明.md",
+      "role": "historical-reference",
+      "bytes": 4487,
+      "sha256": "382d3bd15049d65fee6f27453c80b3ad493bba64f7a62fad83bbc455a0309ef3"
+    },
+    {
+      "path": "hardware/reference/YRD0270BBS800F7-V2.0-Y1.pdf",
+      "source": "work\\pcb_handoff\\user-inputs\\3766758731YRD0270BBS800F7-V2.0-Y1---8de66a04-1686-4409-b8e3-3559b0583266.pdf",
+      "role": "user-supplied-display-datasheet",
+      "bytes": 19994526,
+      "sha256": "130004e1bcaa673bcb7c6daa67644b03128599bfc9d21f16787ecc9812e91381"
+    },
+    {
+      "path": "hardware/reference/ml307r-tinycore-pinout.jpg",
+      "source": "work\\pcb_handoff\\user-inputs\\53d69b39-eb39-40e6-9f22-5817741e06b7.jpg",
+      "role": "user-supplied-module-reference",
+      "bytes": 63976,
+      "sha256": "291fea43503977bca22e8f04cee737b10ec9517541aa6e64288dbeff15957303"
+    },
+    {
+      "path": "hardware/reference/ml307r-tinycore-dimensions.jpg",
+      "source": "work\\pcb_handoff\\user-inputs\\ea94948e-9f4c-4508-b2d5-92387fd08d7d.jpg",
+      "role": "user-supplied-module-reference",
+      "bytes": 96614,
+      "sha256": "65b2fa4802d51a66a26239339844d758f278589abd69b4c5d4475e497b76320d"
+    },
+    {
+      "path": "design/reference/approved-2p7-front.png",
+      "source": "work\\voxi27_approved_front.png",
+      "role": "approved-visual-proportions-not-dimensional-CAD",
+      "bytes": 2113800,
+      "sha256": "dc1917789879f6fec08bc4484c3f6a572a650ff47dac510b48c1c319c2b97d03"
+    },
+    {
+      "path": "design/colorways/retro-gray-purple.png",
+      "source": "outputs\\Voxi_Talk_Retro_Console.png",
+      "role": "color-study-not-production-CMF",
+      "bytes": 1771991,
+      "sha256": "84fd88fd3506428c7ba7972111bf949c0ba69e2933e7797841dcb59950bfecca"
+    },
+    {
+      "path": "design/colorways/red-blue.png",
+      "source": "outputs\\Voxi_Talk_Red_Blue_Platform.png",
+      "role": "color-study-not-production-CMF",
+      "bytes": 1881255,
+      "sha256": "d3c936649d8fde4491e3b9ba193058c3b346b40823d72ce58c307a54c86ac565"
+    },
+    {
+      "path": "design/colorways/white-blue-red.png",
+      "source": "outputs\\Voxi_Talk_Classic_Mecha.png",
+      "role": "color-study-not-production-CMF",
+      "bytes": 1796074,
+      "sha256": "bdd8f5ca0ad56af73a9ab0aa4a2d90d83550e53838a46165e57c297f4a1d8928"
+    },
+    {
+      "path": "design/colorways/teal-orange.png",
+      "source": "outputs\\Voxi_Talk_Arcade_Teal.png",
+      "role": "color-study-not-production-CMF",
+      "bytes": 1875119,
+      "sha256": "9c68f433facfe1d7585fc53ff13d68c7c01862b211ec95b971d4bdc867efe91b"
+    },
+    {
+      "path": "design/archive/rev-b/Voxi_Talk_2p7_Dimensioned_Design_RevB.pdf",
+      "source": "outputs\\Voxi_Talk_2p7_Dimensioned_Design_RevB.pdf",
+      "role": "superseded-26mm-depth-reference",
+      "bytes": 313098,
+      "sha256": "0fdb628db8edc7cbf3102934f920227c0ddb225a231b3d4c445a7914dc30230f"
+    },
+    {
+      "path": "design/archive/rev-b/Voxi_Talk_2p7_Mechanical_Design_Handoff_RevB.pdf",
+      "source": "outputs\\Voxi_Talk_2p7_Mechanical_Design_Handoff_RevB.pdf",
+      "role": "superseded-26mm-depth-reference",
+      "bytes": 3829181,
+      "sha256": "95f45f720d4fe02222bc98cf1356dc13a2ab4f22c19b6fcb747695d69187b403"
+    },
+    {
+      "path": "hardware/pcb/previews/voxi-dev-v0.6-layer-6.png",
+      "source": "Voxi-PCB-AI交接资料包.zip!/current-pcb/voxi-dev-v0.6-layer-6.png",
+      "role": "pcb-v0.6-review-preview",
+      "bytes": 378887,
+      "sha256": "1df35cfcdb49fbd29e51b37efe2fb800c968c06f69f3a7c01c975f1cea8caedd"
+    },
+    {
+      "path": "hardware/pcb/previews/voxi-dev-v0.6-layer-7.png",
+      "source": "Voxi-PCB-AI交接资料包.zip!/current-pcb/voxi-dev-v0.6-layer-7.png",
+      "role": "pcb-v0.6-review-preview",
+      "bytes": 281148,
+      "sha256": "0293bebd59c31cfd19c6611ed3d0ad74bd4ab67cfd74d741b2f6d7582e2c3459"
+    },
+    {
+      "path": "hardware/pcb/previews/voxi-dev-v0.6-current-PCB-REVIEW.pdf",
+      "source": "Voxi-PCB-AI交接资料包.zip!/current-pcb/voxi-dev-v0.6-current-PCB-REVIEW.pdf",
+      "role": "pcb-v0.6-review-preview",
+      "bytes": 2062991,
+      "sha256": "7424e24574efc02a74fd79c41f389f231ec884c9a36fc2e8045ec38a38070554"
+    }
+  ]
+}

@@ -4,7 +4,7 @@
 
 网关支持 `OPUS_DOWNLINK_BITRATE=8000`、`12000` 或 `16000`，默认仍为 16000。该设置作用于本网关全部设备及 mock/OpenAI/Pocket 模式的回复下行；采样率、20ms 帧、序号格式和录音上行保持原配置。8kbps 每帧为 20 字节 Opus 加 4 字节序号，约 1200B/s；12kbps 约 1700B/s；16kbps 约 2200B/s。这些数字均未计入 WebSocket/TLS/TCP 开销。
 
-在服务器 `/etc/voxi/gateway.env` 设置该变量并重新部署网关。`/healthz` 与设备 `ready.audioBitrate` 返回实际档位。`sudo bash deploy/check-opus.sh` 可核对运行版本、帧大小和解码。已接入 MiniCam 可运行 `python tools/test_opus_device.py COM4 8000` 验证真实芯片解码，无需为此改变固件协议。低码率会影响音质，实际卡顿和心跳超时仍需分别实测。
+在服务器 `/etc/voxi/gateway.env` 设置该变量并重新部署网关。`/healthz` 与设备 `ready.audioBitrate` 返回实际档位。`sudo bash software/deploy/check-opus.sh` 可核对运行版本、帧大小和解码。已接入 MiniCam 可运行 `python software/tools/test_opus_device.py COM4 8000` 验证真实芯片解码，无需为此改变固件协议。低码率会影响音质，实际卡顿和心跳超时仍需分别实测。
 
 连接 `ws://<gateway>:8787/radio`（生产环境使用受信任 CA 的 WSS）；HTTP Header：`Authorization: Bearer <DEVICE_TOKEN>` 和 `X-Voxi-Audio-Format: opus-24000-v1`。API Key 仅网关持有。缺失或声明旧下行格式时返回 `opus_required` 错误并以 1008 关闭；不再回退到 PCM/µ-law。
 
@@ -58,4 +58,4 @@ MiniCam 在 `X-Voxi-Downlink-Codecs` 中同时声明 `opus-24000-batch-v1,opus-2
 
 `replyWireReceivedBytes` 统计压缩数据；`replyReceivedBytes`、`replyConsumedBytes` 和 CRC 比较本机解码后 PCM 的接收/播放完整性，不比较有损压缩前后的 PCM。`replyCodecConfirmed` 表示云端已确认正确协议，不能仅凭字段名称判断连接已可录音。
 
-所有设备需更新固件后再连接统一网关；未连接到电脑的设备不能远程假定已烧录。`firmware/` 是历史外接音频原型，不属于当前维护的固件入口，也不再兼容此网关。编码细节与部署见 [Opus 说明](MINICAM-OPUS.md)。
+所有设备需更新固件后再连接统一网关；未连接到电脑的设备不能远程假定已烧录。`software/legacy/firmware-s3-external/` 是历史外接音频原型，不属于当前维护的固件入口，也不再兼容此网关。编码细节与部署见 [Opus 说明](MINICAM-OPUS.md)。

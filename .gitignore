@@ -15,3 +15,7 @@ backups/
 .venv-pio/
 
 voxi_cloud_trust.h
+
+# Generated CAD and local tooling environments
+/build/
+.venv-cad/

@@ -35,7 +35,7 @@
 
 已验证 Wi-Fi 关闭时 4G / TLS / 网关 READY；使用不匹配根 CA 时返回 X509 证书验证失败，恢复正确 CA 后能重连。20 秒合成录音上传自检通过：960000 字节，采集 CRC 与发送 CRC 均为 2784024299，DMA 溢出为 0；本次蜂窝信号 CSQ 约 21–25，缓存尾段上传约 28 秒。后续重连已恢复 READY。真实语音录音 294240 字节完整上传，CRC 为 3271055425；回复收到并播放 32640 字节，接收/播放 CRC 均为 2844984367，完整性通过，重新缓冲及 DMA 溢出均为 0。心跳修正版短对话上传 33120 字节，回复 75360 字节完整播放，重新缓冲、DMA 溢出和扬声器写入错误均为 0。最终版本真实语音上板：录音 200160 字节完整上传，采集/发送 CRC 均为 3818492809；回复 492000 字节全部播放，接收/播放 CRC 均为 1652079427，零重新缓冲、零接收溢出、零扬声器写入错误，用户确认故事讲完且未掉线。该次连续在线超过 3 分钟。
 
-参考：用户提供的 MiniCam ML307 源码、[78/esp-ml307](https://github.com/78/esp-ml307) 的 AT socket 序列，以及 [78/uart-uhci](https://github.com/78/uart-uhci) 的 DMA 控制器。依赖源码提交与授权见 `firmware-c6/lib/uart_uhci/NOTICE`。
+参考：用户提供的 MiniCam ML307 源码、[78/esp-ml307](https://github.com/78/esp-ml307) 的 AT socket 序列，以及 [78/uart-uhci](https://github.com/78/uart-uhci) 的 DMA 控制器。依赖源码提交与授权见 `software/firmware/lib/uart_uhci/NOTICE`。
 
 长包解析区按最多 64KiB TCP 数据的 HEX 展开及头部预留 128KiB+256 字节 PSRAM，断线原因、最大包/行、缓冲峰值及状态查询延迟单独记录。SIM 状态查询失败不再直接视为 SIM 被拔出；明确的注册丢失或模组断开仍触发恢复。
 

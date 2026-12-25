@@ -4,6 +4,13 @@
 **/.env
 .git
 .deploy
-firmware
-firmware-c6
+.venv*
+backups
+build
+hardware
+mechanical
+design
+docs
+software/firmware
+software/legacy
 work

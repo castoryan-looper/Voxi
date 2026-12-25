@@ -22,12 +22,12 @@
 
 ## 下一项可回滚对照
 
-`deploy/probe-cellular-mtu.sh` 在 Caddy 网络命名空间内，仅为指定的模组公网 IPv4 增加一条临时 /32 路由，MTU 默认 900，采样三分钟后删除。它不改主机默认路由、不覆盖已有 /32、不改 TLS 或设备。该公网 IP 若由多个设备共享，测试会影响这个命名空间到同一 IP 的其他连接；不要误当作单设备精确匹配。
+`software/deploy/probe-cellular-mtu.sh` 在 Caddy 网络命名空间内，仅为指定的模组公网 IPv4 增加一条临时 /32 路由，MTU 默认 900，采样三分钟后删除。它不改主机默认路由、不覆盖已有 /32、不改 TLS 或设备。该公网 IP 若由多个设备共享，测试会影响这个命名空间到同一 IP 的其他连接；不要误当作单设备精确匹配。
 
 该测试检查“大包/路径 MTU”假设，不是已经验证的修复。不设置 mtu lock，不强迫 IP 分片；必须查看 ss 的实际 mss/pmtu 是否下降，未下降则不是有效的小包对照。若现有连接未采用新路径，另安排受控重连，并核对设备公网 IP 没有变化。测试前保持当前码率、固件、位置和天线不变。
 
 ```bash
-sudo bash deploy/probe-cellular-mtu.sh PEER_IPV4 180 900 > /tmp/voxi-small-mtu.txt
+sudo bash software/deploy/probe-cellular-mtu.sh PEER_IPV4 180 900 > /tmp/voxi-small-mtu.txt
 ```
 
 PEER_IPV4 从本轮 ss 的 Peer Address 取得，不保存设备实际公网地址到公共仓库。脚本正常结束、INT/TERM/HUP 都尝试删除自己新增的路由；SIGKILL 或整机崩溃无法触发 shell trap，届时按打印的目的地址检查 proto 186 的 /32 路由。Caddy 容器网络命名空间被销毁时临时路由也消失。

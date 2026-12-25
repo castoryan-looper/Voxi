@@ -1,0 +1,58 @@
+{
+  "result": "passed",
+  "unit": "mm",
+  "part_count": 6,
+  "parts": [
+    {
+      "part": "01_front_housing",
+      "step_valid": true,
+      "stl_watertight": true,
+      "volume_mm3": 14246.138279,
+      "rebuilt_valid": true,
+      "rebuilt_volume_difference_mm3": 0.0
+    },
+    {
+      "part": "02_rear_cover",
+      "step_valid": true,
+      "stl_watertight": true,
+      "volume_mm3": 7857.787834,
+      "rebuilt_valid": true,
+      "rebuilt_volume_difference_mm3": 0.0
+    },
+    {
+      "part": "03_one_piece_cartridge",
+      "step_valid": true,
+      "stl_watertight": true,
+      "volume_mm3": 5017.440928,
+      "rebuilt_valid": true,
+      "rebuilt_volume_difference_mm3": 0.0
+    },
+    {
+      "part": "04_ptt_paddle",
+      "step_valid": true,
+      "stl_watertight": true,
+      "volume_mm3": 1114.921544,
+      "rebuilt_valid": true,
+      "rebuilt_volume_difference_mm3": 0.0
+    },
+    {
+      "part": "05_top_SMA_encoder_mount",
+      "step_valid": true,
+      "stl_watertight": true,
+      "volume_mm3": 1050.827347,
+      "rebuilt_valid": true,
+      "rebuilt_volume_difference_mm3": 0.0
+    },
+    {
+      "part": "06_side_encoder_mount",
+      "step_valid": true,
+      "stl_watertight": true,
+      "volume_mm3": 557.618012,
+      "rebuilt_valid": true,
+      "rebuilt_volume_difference_mm3": 0.0
+    }
+  ],
+  "cadquery_version": "2.8.0",
+  "trimesh_version": "5.2.0",
+  "scope": "nominal geometry only; not tolerance, wiring, flexible parts or manufacturing release"
+}

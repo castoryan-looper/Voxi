@@ -1,0 +1,159 @@
+{
+  "name": "Voxi Talk RevB",
+  "owner_uuid": "e126e96ad37e4495aa2943a771c74def",
+  "creator_uuid": "e126e96ad37e4495aa2943a771c74def",
+  "created_at": "2026-11-15 01:13:05",
+  "updated_at": "2026-11-15 01:13:05",
+  "modifier_uuid": "e126e96ad37e4495aa2943a771c74def",
+  "content": "Voxi ESP32-S3 2.7 inch ePaper ML307R; preliminary design",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "ae7bc909c8badf6e",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "a841a32b4395fbc6": {
+        "uuid": "a841a32b4395fbc6",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "e293e349e3bdbb65": {
+        "uuid": "e293e349e3bdbb65",
+        "name": "Schematic1",
+        "board": "a841a32b4395fbc6",
+        "source": "",
+        "version": "1794711357759",
+        "updateTime": 1794711357759
+      }
+    },
+    "sheets": {
+      "685bead05fa41ca3": {
+        "uuid": "685bead05fa41ca3",
+        "title": "01-MCU-USB",
+        "schematic_uuid": "e293e349e3bdbb65",
+        "zIndex": 1,
+        "source": "",
+        "version": "1794711357759",
+        "updateTime": 1794711357759
+      },
+      "50ccb5cfc3d44c89": {
+        "uuid": "50ccb5cfc3d44c89",
+        "title": "02-Power-Battery",
+        "schematic_uuid": "e293e349e3bdbb65",
+        "zIndex": 2,
+        "source": "",
+        "version": "1794685753587",
+        "updateTime": 1794685753587
+      },
+      "b83149e0da3836e7": {
+        "uuid": "b83149e0da3836e7",
+        "title": "02B-Regulators",
+        "schematic_uuid": "e293e349e3bdbb65",
+        "zIndex": 7,
+        "source": "",
+        "version": "1794683662149",
+        "updateTime": 1794683662149
+      },
+      "331b686d3e554fbe": {
+        "uuid": "331b686d3e554fbe",
+        "title": "02C-Power-Control",
+        "schematic_uuid": "e293e349e3bdbb65",
+        "zIndex": 8,
+        "source": "",
+        "version": "1794683663732",
+        "updateTime": 1794683663732
+      },
+      "f31c310ec5b467dd": {
+        "uuid": "f31c310ec5b467dd",
+        "title": "03-Audio",
+        "schematic_uuid": "e293e349e3bdbb65",
+        "zIndex": 3,
+        "source": "",
+        "version": "1794688204778",
+        "updateTime": 1794688204778
+      },
+      "16df431b7411d3ec": {
+        "uuid": "16df431b7411d3ec",
+        "title": "04-Display",
+        "schematic_uuid": "e293e349e3bdbb65",
+        "zIndex": 4,
+        "source": "",
+        "version": "1794685754862",
+        "updateTime": 1794685754862
+      },
+      "d51df92e7ca3b7cd": {
+        "uuid": "d51df92e7ca3b7cd",
+        "title": "05-ML307",
+        "schematic_uuid": "e293e349e3bdbb65",
+        "zIndex": 5,
+        "source": "",
+        "version": "1794685756085",
+        "updateTime": 1794685756085
+      },
+      "59d36150eedae48e": {
+        "uuid": "59d36150eedae48e",
+        "title": "06-Controls",
+        "schematic_uuid": "e293e349e3bdbb65",
+        "zIndex": 6,
+        "source": "",
+        "version": "1794683670695",
+        "updateTime": 1794683670695
+      }
+    },
+    "pcbs": {
+      "60ef06fdb23b3311": {
+        "uuid": "60ef06fdb23b3311",
+        "title": "PCB1",
+        "board": "a841a32b4395fbc6",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1794791739638",
+        "updateTime": 1794791739638
+      }
+    },
+    "panels": {
+      "dd556542a9a7f3b6": {
+        "uuid": "dd556542a9a7f3b6",
+        "title": "Panel1",
+        "zIndex": null
+      }
+    },
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "e126e96ad37e4495aa2943a771c74def"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "ae7bc909c8badf6e",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  }
+}

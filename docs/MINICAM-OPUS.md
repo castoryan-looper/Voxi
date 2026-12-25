@@ -16,7 +16,7 @@
 
 ## 依赖与验证
 
-云端使用固定版本 `opusscript@0.1.1` 的 libopus WASM，不依赖 Alpine 原生编译工具。设备使用 Espressif `esp_audio_codec` 2.6.2，按芯片选择 ESP32-S3 或 ESP32-C6 库，仅链接 Opus decoder。来源、提交、校验和及许可证见 `firmware-c6/vendor/esp_audio_opus/NOTICE`；预编译库仅用于 Espressif 设备，不在服务器执行。
+云端使用固定版本 `opusscript@0.1.1` 的 libopus WASM，不依赖 Alpine 原生编译工具。设备使用 Espressif `esp_audio_codec` 2.6.2，按芯片选择 ESP32-S3 或 ESP32-C6 库，仅链接 Opus decoder。来源、提交、校验和及许可证见 `software/firmware/vendor/esp_audio_opus/NOTICE`；预编译库仅用于 Espressif 设备，不在服务器执行。
 
 自动测试覆盖 16kbps 固定码率、帧序号、实际解码、尾帧排空、跨轮状态重置、拒绝缺失/旧格式、Pocket 网关端到端传输以及持续下行时仍定期发送 Ping、服务端接受 Ping/有效设备帧作为存活证据。各板型固件另有空闲时的 `opus_probe` USB 自检：传入从序号 0 开始的单帧十六进制消息，返回解码采样数、峰值、耗时和 CRC，不播放声音，也不提交 AI。
 
@@ -27,8 +27,8 @@
 ```bash
 cd ~/Voxi
 git -c core.hooksPath=/dev/null pull --ff-only
-sudo bash deploy/deploy.sh
-sudo bash deploy/check-opus.sh
+sudo bash software/deploy/deploy.sh
+sudo bash software/deploy/check-opus.sh
 ```
 
 自检应显示 `ok:true`、`format:opus-24000-v1`、`opusOnly:true`、`audioBitrate:16000` 和 `wireBytesPerSecond:2200`。随后设备重连，USB 状态中的 `replyCodecConfirmed=true`、`replyAudioBitrate=16000` 和 `cloudReady=true` 表示已确认 16kbps Opus 并就绪。新版不允许旧格式回退。未插到本机的其他设备只能交付编译产物，不能假定已烧录。

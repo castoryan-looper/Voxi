@@ -36,7 +36,7 @@ docker network inspect codex-pocket-radio --format '{{.Name}}'
 
 应看到 `voice module: True` 与 `codex-pocket-radio`。不要删除登录、工作区或模型卷。
 
-如果没有上述自动部署程序，在原 Pocket Cloud 仓库目录执行 `git pull --ff-only` 和 `sudo bash deploy/docker.sh up`，沿用现有 `.env.docker`。此操作会重建 Pocket 的 gateway/ingress，短暂中断原任务连接，但保留登录和数据卷。
+如果没有上述自动部署程序，在原 Pocket Cloud 仓库目录执行 `git pull --ff-only` 和 `sudo bash software/deploy/docker.sh up`，沿用现有 `.env.docker`。此操作会重建 Pocket 的 software/gateway/ingress，短暂中断原任务连接，但保留登录和数据卷。
 
 ## 2. 将 Voxi 接到 Pocket
 
@@ -44,7 +44,7 @@ docker network inspect codex-pocket-radio --format '{{.Name}}'
 cd ~/Voxi
 sudo systemctl stop voxi-update.timer
 git -c core.hooksPath=/dev/null pull --ff-only
-sudo bash deploy/connect-pocket.sh codex-pocket-gateway-1
+sudo bash software/deploy/connect-pocket.sh codex-pocket-gateway-1
 sudo systemctl start voxi-update.timer
 sudo curl --cacert /etc/voxi/tls/ca.crt https://43.160.215.253:9443/healthz
 ```
@@ -67,7 +67,7 @@ docker logs --tail=80 codex-pocket-gateway-1
 
 原生会话失败可能是 CLI 版本、登录过期、账号无语音权限、会话配置不被接受或 WebRTC/UDP 出站受限。错误不会触发 API Key 回退，也不会修改既有登录。不要通过公开导出账号凭据来修复。
 
-恢复模拟模式：将 /etc/voxi/gateway.env 中 MODE 改回 mock，然后 `sudo bash deploy/deploy.sh --force`；已有连接参数可以保留。
+恢复模拟模式：将 /etc/voxi/gateway.env 中 MODE 改回 mock，然后 `sudo bash software/deploy/deploy.sh --force`；已有连接参数可以保留。
 
 官方依据：[Codex app-server](https://learn.chatgpt.com/docs/app-server)、[0.163.0 实时传输实现](https://github.com/openai/codex/blob/rust-v0.163.0/codex-rs/core/src/realtime_conversation.rs)、[0.163.0 参数协议](https://github.com/openai/codex/blob/rust-v0.163.0/codex-rs/app-server-protocol/src/protocol/v2/realtime.rs)。本轮模拟协议测试及本地 WebRTC SDP 测试不代替真实账号联调。
 
@@ -81,7 +81,7 @@ docker logs --tail=80 codex-pocket-gateway-1
 更新Pocket Cloud后，在服务器~/Voxi拉取最新代码，运行：
 
 ```bash
-sudo bash deploy/connect-pocket.sh codex-pocket-gateway-1
+sudo bash software/deploy/connect-pocket.sh codex-pocket-gateway-1
 docker exec codex-pocket-gateway-1 printenv VOXI_MAX_SESSIONS
 ```
 

@@ -16,7 +16,7 @@ MiniCam 的标准音量＋录音和 GPIO11 改装目标支持压缩上行，Wi-F
 
 编码器结尾补零并发送一个额外帧排出算法延迟，避免截掉最后音节；实际提供给 Pocket 的音频最多比录音多不足 40ms。原始录音仍限制 20 秒，序号、包长度和累计采样数均由网关检查。内部 Pocket 链路继续使用 PCM，不需要更新 Pocket 后端。
 
-原始 PCM 压测 `upload_test` 特意保留 PCM，用于测试大流量与缓存补传，并非 Opus 性能测试。实际芯片编码/网关解码自检使用 `tools/test_uplink_device.py COM15`，只生成测试信号，不上传私人录音。
+原始 PCM 压测 `upload_test` 特意保留 PCM，用于测试大流量与缓存补传，并非 Opus 性能测试。实际芯片编码/网关解码自检使用 `software/tools/test_uplink_device.py COM15`，只生成测试信号，不上传私人录音。
 
 ## 协议
 
@@ -38,8 +38,8 @@ MiniCam 的标准音量＋录音和 GPIO11 改装目标支持压缩上行，Wi-F
 ```bash
 cd ~/Voxi
 git -c core.hooksPath=/dev/null pull --ff-only
-sudo bash deploy/deploy.sh
-sudo bash deploy/check-uplink.sh
+sudo bash software/deploy/deploy.sh
+sudo bash software/deploy/check-uplink.sh
 ```
 
 自检应显示 `uplinkFormat:opus-24000-uplink-v1`、`audioBitrate:16000`。实际启用需再确认设备 `uplinkOpusReady:true`，并在一次真实对话后检查 `device_upload`。

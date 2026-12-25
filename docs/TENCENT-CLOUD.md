@@ -27,7 +27,7 @@ sudo systemctl enable --now docker
 ```bash
 cd ~/Voxi
 git pull --ff-only
-sudo bash deploy/bootstrap.sh 43.160.215.253
+sudo bash software/deploy/bootstrap.sh 43.160.215.253
 ```
 
 仓库已放在 `~/Voxi`，不需要重新 clone。必须先 `cd ~/Voxi`，再执行 sudo；这样 `~` 会按当前登录用户展开。bootstrap 会把实际绝对路径记录为 `/etc/voxi/repo` 符号链接，systemd 跟随此链接，不再要求固定目录。
@@ -75,7 +75,7 @@ sudo nano /etc/voxi/gateway.env
 
 ```bash
 cd ~/Voxi
-sudo bash deploy/deploy.sh --force
+sudo bash software/deploy/deploy.sh --force
 sudo docker compose --env-file /etc/voxi/deploy.env logs --tail=100 gateway
 ```
 
@@ -95,7 +95,7 @@ sudo git pull --ff-only
 bootstrap 安装的 `post-merge` hook 会在有合并更新时自动部署。已经是最新提交时 Git 不触发 hook，可执行：
 
 ```bash
-sudo bash deploy/deploy.sh --force
+sudo bash software/deploy/deploy.sh --force
 ```
 
 脚本内置锁，防止手动更新与 timer 同时操作；自动 pull 会禁用嵌套 hook，避免锁互相等待。追踪文件被本地修改或分支不是 main 时自动更新会停下，不会强制覆盖本地改动。凭证、证书和运行配置在 `/etc/voxi`，不受 git pull 影响。
@@ -120,6 +120,6 @@ cd ~/Voxi
 sudo env VOXI_IMAGE_TAG=OLD_SHA docker compose --env-file /etc/voxi/deploy.env up -d --no-deps gateway
 ```
 
-恢复自动检查：`sudo systemctl start voxi-update.timer`。自动保留当前和上一版 Voxi 镜像，容器引用中的镜像也保留；定期用 `sudo bash deploy/space.sh` 查看磁盘。参见 [小磁盘与旧 Codex 清理](SERVER-SPACE.md)。
+恢复自动检查：`sudo systemctl start voxi-update.timer`。自动保留当前和上一版 Voxi 镜像，容器引用中的镜像也保留；定期用 `sudo bash software/deploy/space.sh` 查看磁盘。参见 [小磁盘与旧 Codex 清理](SERVER-SPACE.md)。
 
 证书服务证书有效期 825 天，根 CA 10 年；应在到期前续签服务证书并重启代理，不必轮换根 CA。更换根 CA 需要同步更新设备固件；更换主机 IP 需要重新签发带正确 SAN 的服务证书。以后有域名可换成 Caddy 自动公共证书方案。

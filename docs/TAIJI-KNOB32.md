@@ -2,12 +2,12 @@
 
 ## Build and flash
 
-Use PlatformIO environment `taiji_knob32` in `firmware-c6`:
+Use PlatformIO environment `taiji_knob32` in `software/firmware`:
 
 ```powershell
 pio run -e taiji_knob32
 pio run -e taiji_knob32 -t upload --upload-port COM12
-node tools/setup-server.mjs
+node software/tools/setup-server.mjs
 ```
 
 The dual-MCU USB-C connection depends on plug orientation. CH340 is the classic
@@ -48,7 +48,7 @@ PDM mic I2S0: CLK45/DATA46, 24kHz mono16. PCM5100A I2S1:
 BCLK39/WS40/DATA41, 24kHz MSB stereo16. Shared Voxi Opus uplink/downlink,
 playback gate, recording cache and channel catalogue remain in use.
 
-Panel driver provenance and Apache license are in `firmware-c6/lib/taiji_display`.
+Panel driver provenance and Apache license are in `software/firmware/lib/taiji_display`.
 
 ## Verification 2026-11-21
 
@@ -62,7 +62,7 @@ capture, upload, cloud reply and active PLAYING. At that observed point there
 were zero rebuffer events and zero speaker write errors. Actual headphone
 listening remains unverified; I2S writes do not prove audibility.
 
-The official trust source is `gateway/voxi-cloud-trust.json` (public certificate
+The official trust source is `software/gateway/voxi-cloud-trust.json` (public certificate
 only, no private key). Both web renderer and firmware build consume this file.
 Changing the host or port never installs this root for an arbitrary server.
 Root rotation requires a verified update to this bundled source and firmware;

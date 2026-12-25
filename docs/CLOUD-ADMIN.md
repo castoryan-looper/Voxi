@@ -22,7 +22,7 @@ sudo python3 /usr/local/lib/codex-pocket-autodeploy/autodeploy.py status
 # 若显示 Another deployment is running，等部署完成后再查看 status。
 cd ~/Voxi
 git -c core.hooksPath=/dev/null pull --ff-only
-sudo bash deploy/deploy.sh
+sudo bash software/deploy/deploy.sh
 sudo curl --cacert /etc/voxi/tls/ca.crt https://43.160.215.253:9443/healthz
 docker exec codex-pocket-gateway-1 printenv VOXI_MAX_SESSIONS
 docker exec voxi-gateway-1 printenv ADMIN_USERNAME
@@ -67,4 +67,4 @@ S3固件保留12秒PSRAM环形缓冲，将启动预缓冲提高到4秒；每次�
 
 频道、助手行为、音色和运行参数各自保存，Pocket Cloud 只更新所提交的字段。未保存编辑在离开页面时提醒，设备轮询会保留表单草稿。
 
-前端入口为 `gateway/admin.html`，行为为 `gateway/admin-app.mjs`，共享样式为 `gateway/admin.css`。新增页面可在客户端 `pages` 路由表和服务器允许路径中注册；所有私有数据仍通过已有管理员会话鉴权API读取，公开HTML壳不包含用户数据。静态资源按无缓存返回，升级后刷新加载新版本。
+前端入口为 `software/gateway/admin.html`，行为为 `software/gateway/admin-app.mjs`，共享样式为 `software/gateway/admin.css`。新增页面可在客户端 `pages` 路由表和服务器允许路径中注册；所有私有数据仍通过已有管理员会话鉴权API读取，公开HTML壳不包含用户数据。静态资源按无缓存返回，升级后刷新加载新版本。

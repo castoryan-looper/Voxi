@@ -1,79 +1,62 @@
-# Voxi · AI 对讲机
+# Voxi · AI 对讲终端
 
-支持 **微雪 ESP32-C6-ePaper-1.54** 、**ESP32-S3-ePaper-1.54G 四彩屏** 与 **ESP32-S3-Touch-AMOLED-1.8 V2**：按住 BOOT 讲话，松开听 AI；EC11 旋钮切换四个 AI 频道。复用板载麦克风、ES8311、功放与墨水屏，云端语音网关部署在腾讯云 Linux 主机。
+Voxi Talk 将频道选择和 PTT 作为 AI、真人及混合语音通信的统一入口。本仓库汇总软件、自研硬件、PCB、结构打印件与外观设计资料。
 
-仓库：https://github.com/castoryan-looper/Voxi
+**交接入口：[完整交接总览](docs/product-handoff/README.md)** · [按硬件找固件](software/README.md) · [当前待办](docs/product-handoff/OPEN-ITEMS.md)
 
-## 先看这里
+当前软件已支持多种现成开发板；自研 **voxi-dev PCB v0.6** 与 **2.7 寸 Rev D 结构**仍处工程验证阶段，尚未完成专用固件适配或制造放行。资料整理日期 2026-12-25。
 
-- [Voxi Agent 与管理员后台](docs/VOXI-AGENT.md)：沿用 Pocket Cloud 的后台任务、频道路由、批准、中断和密钥保管。
-- [用户空间与账户](docs/USER-ACCOUNTS.md)：普通用户配置自己的资料、频道和助手，管理员开通账户并维护全局设置。
-- [音色与双语样音库](docs/VOICE-PREVIEW.md)：云端分语言预生成、转写核对后保存，音色风格说明与个人覆盖。
+## 按专业找资料
 
-- [换电脑接续／最新开发交接](docs/handoffs/LATEST.md)
-- [MiniCam 4G 缓存补充优化](docs/MINICAM-JITTER.md)：小智策略参考、有界播放额度、2/3/4 秒恢复及验证边界。
-- [MiniCam Wi-Fi TLS 内存修复](docs/MINICAM-WIFI-MEMORY.md)：按联网方式延迟启动 4G DMA 与任务，保留内部内存供 Wi-Fi TLS 使用。
-- [脱敏开发对话记录](docs/conversations/README.md)
+| 目录 | 内容 | 先读 |
+|---|---|---|
+| [software/](software/README.md) | 共用固件、按板型入口、网关、后台、部署和软件测试 | [软件交接](docs/product-handoff/SOFTWARE.md) |
+| [hardware/](hardware/README.md) | 自研 PCB 原生工程、原理图、BOM、接口和器件资料 | [硬件](docs/product-handoff/HARDWARE.md)、[PCB](docs/product-handoff/PCB.md) |
+| [mechanical/](mechanical/README.md) | Rev D 六件 STEP/STL、总装、参数源码和打印装配 | [结构交接](docs/product-handoff/MECHANICAL.md) |
+| [design/](design/README.md) | 认可的 2.7 寸正面、配色与旧版交底归档 | [产品与设计基线](docs/product-handoff/PRODUCT-DESIGN.md) |
+| [docs/](docs/product-handoff/README.md) | 跨专业交接、既有软件说明、历史验证记录 | [验收状态](docs/product-handoff/VALIDATION.md) |
+| [tools/handoff/](tools/handoff/) | BOM/网络表导出与交接完整性检查 | [来源](docs/product-handoff/SOURCES.md) |
 
-- [复用已登录的 Pocket Cloud，无需 API Key](docs/POCKET-BACKEND.md)
-- [网页配置与本机烧录](docs/WEB-SETUP.md)：USB 网页设置 Wi-Fi/令牌/根 CA，无需预填 config.h。
-- [腾讯云部署命令](docs/TENCENT-CLOUD.md)：管理页面主机终端操作，不需要 SSH。默认 WSS `43.160.215.253:9443`，保留已有 8448 服务。
-- [正辰 MiniCam 2.0 英寸适配进度](docs/zhengchen-minicam-2.0.md)：独立构建、ES8388 / ST7789，已实测显示、出声与 ML307R 4G 对话。
-- [MiniCam 4G 配置与验证](docs/MINICAM-4G.md)：Wi-Fi / 4G 切换、APN、CA 校验和 DMA 串口。
-- [统一 Opus 下行](docs/MINICAM-OPUS.md)：所有维护板型、Wi-Fi/4G 均为 16kbps Opus，不再回退旧下行格式；更新网关时需同步更新各设备固件。
-- [MiniCam 分级待机](docs/MINICAM-STANDBY.md)：1 分钟关屏保连接、5 分钟释放云端会话、15 分钟休眠，USB 页面可调整。
-- [MiniCam 暗色界面](docs/MINICAM-UI.md)：Wi-Fi / 4G / USB 状态图标、大号频道与对讲状态，屏幕不再显示调试日志。
-- [S3 录音上行 Opus](docs/MINICAM-UPLINK-OPUS.md)：MiniCam / AMOLED / S3G 的 16kbps 压缩录音上传、合包发送和首次补传提速，需网关支持（当前已部署）。
-- [Wi-Fi 心跳修正](docs/WIFI-HEARTBEAT.md)：避免只等 3 秒 Pong 而在音频仍到达时提前断开，保留有界失联检测。
-- [Taiji 1.8 圆屏支持](docs/TAIJI-KNOB32.md)：旋钮切频道、触摸 PTT、PDM 麦克风和 3.5mm 输出；USB-C 方向决定接入哪个 MCU。
-- [AMOLED 1.8 V2 支持](docs/WAVESHARE-AMOLED18-V2.md)：实时状态、触摸对讲、CO5300/CST820。
-- [S3G 四彩屏编译与接线](docs/WAVESHARE-S3G.md)：8MB PSRAM、独立构建目标和静态彩屏。
-- [C6 接线与编译](docs/WAVESHARE-C6.md)：BOOT 对讲、GPIO16/17 旋钮、证书与 Wi-Fi 配置。
-- [服务器空间与旧 Codex 处理](docs/SERVER-SPACE.md)
-- [开发计划与验收](docs/PLAN.md)
-- [音频设备协议](docs/PROTOCOL.md)
+根目录 Dockerfile / Compose 为仓库构建入口；`.github` / `.githooks` 为自动化；`deploy/deploy.sh` 仅保留旧服务器服务调用的兼容转发，实际部署在 `software/deploy/`。[目录迁移表](docs/product-handoff/LAYOUT-MIGRATION.md)解释旧路径与新路径的对应关系。
 
-## 工程
+## 按硬件找软件
 
-| 目录 | 用途 |
-|---|---|
-| firmware-c6/ | 共用 C6 / S3G / AMOLED V2 / MiniCam / Taiji 圆屏源码，各板型独立构建 |
-| firmware/ | 历史 S3 外接音频原型，不再兼容当前统一 Opus 网关，请使用 firmware-c6/ |
-| gateway/ | Node.js 22+ 流式网关，mock / OpenAI Realtime |
-| deploy/ | Docker Compose、TLS、首次部署、自动拉取与健康检查 |
-| .github/workflows/ | 网关测试、镜像构建与 C6 编译 CI |
+| 硬件 | 独立入口 | 编译环境 | 状态 |
+|---|---|---|---|
+| 自研 voxi-dev v0.6 + 2.7 寸 BBS | [custom-v0.6](software/boards/custom-v0.6/README.md) | 尚未建立 | 待 BSP、屏幕、电源和整机联调 |
+| Waveshare ESP32-C6 ePaper 1.54 | [waveshare-c6](software/boards/waveshare-c6/README.md) | waveshare_c6 | 已有维护源码 |
+| Waveshare ESP32-S3 ePaper 1.54G | [waveshare-s3g](software/boards/waveshare-s3g/README.md) | waveshare_s3g | 已有维护源码 |
+| Waveshare S3 AMOLED 1.8 V2 | [waveshare-amoled18-v2](software/boards/waveshare-amoled18-v2/README.md) | waveshare_amoled18_v2 | 已有维护源码 |
+| 正辰 MiniCam 2.0 ML307 | [zhengchen-minicam-20](software/boards/zhengchen-minicam-20/README.md) | zhengchen_minicam_20 | 已有 4G/音频实机历史记录 |
+| MiniCam GPIO11 改装版 | [zhengchen-minicam-20-gpio11](software/boards/zhengchen-minicam-20-gpio11/README.md) | zhengchen_minicam_20_gpio11_ptt | 只适用于已完成电气改装的板 |
+| Taiji Knob32 1.8 圆屏 | [taiji-knob32](software/boards/taiji-knob32/README.md) | taiji_knob32 | 已有屏幕/旋钮/录音历史记录 |
 
-## 本地模拟
+## 快速使用
+
+本地模拟网关（Node.js 22+）：
 
 ```powershell
-cd gateway
-Copy-Item .env.example .env
-# 修改 DEVICE_TOKEN
+cd software/gateway
 npm ci
 npm test
+Copy-Item .env.example .env
+# 配置本机 DEVICE_TOKEN，保持 MODE=mock
 npm start
 ```
 
-本地固件用 `GATEWAY_TLS=0`、电脑局域网 IP 和 8787 端口，仅用于可信局域网。mock 返回约 300ms 测试音，不调用识别或合成接口。云端默认使用 WSS 和设备信任的根 CA。
+固件使用支持的 Python 3.10–3.13 与 PlatformIO，编译目标从对应板型入口选择：
 
-## 自动更新
+```powershell
+pio run --project-dir software/firmware -e zhengchen_minicam_20
+```
 
-首次执行 `deploy/bootstrap.sh` 后，服务器每分钟从 main 拉取。新提交会触发镜像构建、测试、候选健康检查，再重建服务。部署失败会保留旧版本或尝试网关镜像回退。手动 `git pull --ff-only` 通过 post-merge hook 触发相同步骤。重启期间设备重连，当前对话会中断。
+打印验证从 [六件 STL](mechanical/rev-d/STL_print/)开始，单位 mm；装配顺序见[原始说明](mechanical/rev-d/RevD_打印与装配说明.md)。设备配置、账号/令牌、私钥和 Flash 备份留在各自环境，不进入仓库。
 
-更新影响网关与部署容器，**ESP32 固件仍需手动烧录**，本轮没有无线 OTA。
+## 软件专题与历史
 
-## 对话与声音
+- [网关/后台与 Pocket Cloud](docs/VOXI-AGENT.md)、[账户](docs/USER-ACCOUNTS.md)、[设备登记](docs/DEVICE-ENROLLMENT.md)、[Web 配置](docs/WEB-SETUP.md)。
+- [设备协议](docs/PROTOCOL.md)、[Opus 上行](docs/MINICAM-UPLINK-OPUS.md)、[MiniCam 4G](docs/MINICAM-4G.md)、[联网待机](docs/MINICAM-STANDBY.md)。
+- [部署说明](docs/TENCENT-CLOUD.md)、[自动更新与空间管理](docs/SERVER-SPACE.md)。
+- [历史软件交接](docs/handoffs/LATEST.md)、[脱敏对话](docs/conversations/README.md)、[OTA 撤回决定](docs/OTA-WITHDRAWN.md)。
 
-四个虚构角色：营地、巡逻、夜航、探索。当前共用 marin 音色，回复短、自然接话，网关加无线电带通与软限幅。关闭 VAD，以物理松键提交，24kHz PCM 流式传输。默认模型 `gpt-realtime-2.1` 需要账号具备权限，模型与声音可在服务器配置。
-
-API Key、设备令牌和 TLS 私钥不能提交仓库。服务器配置在 `/etc/voxi`，设备连接配置保存在 NVS，USB 网页直接读写；可选 config.h 只保留硬件覆盖。
-
-## 验证边界
-
-网关具备 mock 自动化测试；CI 检查网关、镜像和 C6 编译。尚未连接实体 C6 或使用真实 Key 联调；GPIO、电源、音频槽、屏幕波形、听感和端到端延迟需要上板确认。热会话松键到首音目标 P50 0.6–1.2 秒，属于待实测指标。
-
-依据：[微雪资料](https://docs.waveshare.com/ESP32-C6-ePaper-1.54)、[OpenAI Realtime](https://developers.openai.com/api/docs/guides/realtime-conversations)、[腾讯云 Docker](https://intl.cloud.tencent.com/document/product/213/37516?lang=en)。
-
-公网设备管理：见 [部署和使用说明](docs/CLOUD-ADMIN.md)，支持在线连接查看与数量上限实时调整。
-
-设备自动待机：MiniCam 使用可配置的 [1／5／15 分钟分级待机](docs/MINICAM-STANDBY.md)，前两级唤醒无需整机重启；其他板型空闲60秒关闭无线、音频和显示，通过按键/AMOLED触摸唤醒，详见 [待机设计与验收](docs/STANDBY.md)。
+本次检查与未完成项见[验证记录](docs/product-handoff/VALIDATION.md)。原报告的零 DRC、软件测试通过和几何无碰撞分别属于不同验证范围，不能替代整机、续航或量产验收。

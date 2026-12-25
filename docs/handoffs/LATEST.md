@@ -1,5 +1,7 @@
 # 最新开发交接
 
+2026-12-25：新增[软件/硬件/PCB/结构/设计完整交接](../product-handoff/README.md)。软件已迁至 `software/`，各硬件入口见[板型索引](../../software/README.md)。自研板 v0.6 与 Rev D 打印件仍待整机验证；旧路径按[目录迁移表](../product-handoff/LAYOUT-MIGRATION.md)换算。历史记录保持原日期和结论。
+
 2026-11-21：[Taiji 圆屏适配](../TAIJI-KNOB32.md)。基于 main 8a00e75，确认双 MCU USB 方向后对 S3 主控全片备份，新增 taiji_knob32 构建目标并烧录校验。实机屏幕、触摸设置/返回、旋钮、PDM 采样、缓存及已保存 Wi-Fi 均通过；用户已写入专用令牌，实测录音上传、云端回复和播放中状态，观察到 0 次重新缓冲、0 次输出写入错误；实际耳机听感尚待确认。未改 Pocket Cloud。
 
 2026-11-11 新增：[设备登记与归属流程](../DEVICE-ENROLLMENT.md)。后端先升级 Pocket，再升级 Voxi；本地测试及示例页面已验收，生产部署、真实设备令牌写回和 READY 待验收。OTA 仍撤回。

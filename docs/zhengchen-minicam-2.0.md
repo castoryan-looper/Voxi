@@ -1,6 +1,6 @@
 # 正辰 MiniCam 2.0 英寸（ML307）适配记录
 
-构建目标：`pio run -d firmware-c6 -e zhengchen_minicam_20`。
+构建目标：`pio run -d software/firmware -e zhengchen_minicam_20`。
 
 资料来源为用户提供的「2.0和2.8寸屏幕版本代码」中的 Wi-Fi / ML307 源码、接口说明和 2.0 英寸规格书；不使用双眼屏板型。按 ESP32-S3 N16R8、16MB Flash / 8MB OPI PSRAM 配置，烧录前仍需实机核验芯片容量并完整备份。
 
@@ -72,7 +72,7 @@ USB 状态包含 `mainButtonRaw`、`volumeKeyMv`、`mainButtonClicks`（主键�
 仅为已完成上述改线的板构建以下目标：
 
 ```powershell
-python -m platformio run -d firmware-c6 -e zhengchen_minicam_20_gpio11_ptt
+python -m platformio run -d software/firmware -e zhengchen_minicam_20_gpio11_ptt
 ```
 
 GPIO11 版本复用 0.3 秒 PTT、20 秒限长、松开收尾及云端发送流程。屏幕显示 `Hold main: talk / release: send`，USB 状态返回 `talkButton=gpio11`。改线前继续使用默认的 `zhengchen_minicam_20` 目标。烧录改线版后，验收时分别确认短按不录音、长按超过原来的关机时间仍在录音，以及松开只发送一次。

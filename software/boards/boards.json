@@ -1,0 +1,70 @@
+[
+  {
+    "id": "custom-v0.6",
+    "name": "自研 voxi-dev v0.6",
+    "env": null,
+    "macro": null,
+    "docs": [
+      "docs/product-handoff/CUSTOM-BOARD-BRINGUP.md"
+    ],
+    "status": "not-implemented"
+  },
+  {
+    "id": "waveshare-c6",
+    "name": "Waveshare ESP32-C6-ePaper-1.54",
+    "env": "waveshare_c6",
+    "macro": "default C6",
+    "docs": [
+      "WAVESHARE-C6.md"
+    ]
+  },
+  {
+    "id": "waveshare-s3g",
+    "name": "Waveshare ESP32-S3-ePaper-1.54G",
+    "env": "waveshare_s3g",
+    "macro": "VOXI_BOARD_S3G",
+    "docs": [
+      "WAVESHARE-S3G.md"
+    ]
+  },
+  {
+    "id": "waveshare-amoled18-v2",
+    "name": "Waveshare ESP32-S3-Touch-AMOLED-1.8 V2",
+    "env": "waveshare_amoled18_v2",
+    "macro": "VOXI_BOARD_AMOLED",
+    "docs": [
+      "WAVESHARE-AMOLED18-V2.md"
+    ]
+  },
+  {
+    "id": "zhengchen-minicam-20",
+    "name": "正辰 MiniCam 2.0 / ML307R",
+    "env": "zhengchen_minicam_20",
+    "macro": "VOXI_BOARD_MINICAM",
+    "docs": [
+      "zhengchen-minicam-2.0.md",
+      "MINICAM-4G.md",
+      "MINICAM-STANDBY.md",
+      "CONNECTED-STANDBY-VALIDATION.md"
+    ]
+  },
+  {
+    "id": "zhengchen-minicam-20-gpio11",
+    "name": "MiniCam GPIO11 PTT 改装版",
+    "env": "zhengchen_minicam_20_gpio11_ptt",
+    "macro": "VOXI_BOARD_MINICAM + VOXI_MINICAM_GPIO11_PTT",
+    "docs": [
+      "zhengchen-minicam-2.0.md",
+      "MINICAM-4G.md"
+    ]
+  },
+  {
+    "id": "taiji-knob32",
+    "name": "Taiji Knob32 1.8 圆屏",
+    "env": "taiji_knob32",
+    "macro": "VOXI_BOARD_TAIJI",
+    "docs": [
+      "TAIJI-KNOB32.md"
+    ]
+  }
+]

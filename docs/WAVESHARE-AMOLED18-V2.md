@@ -16,11 +16,11 @@
 ```powershell
 $env:PYTHONUTF8='1'
 $env:PYTHONIOENCODING='utf-8'
-python -m platformio run -d firmware-c6 -e waveshare_amoled18_v2
-python -m platformio run -d firmware-c6 -e waveshare_amoled18_v2 -t upload --upload-port COMxx
+python -m platformio run -d software/firmware -e waveshare_amoled18_v2
+python -m platformio run -d software/firmware -e waveshare_amoled18_v2 -t upload --upload-port COMxx
 ```
 
-本工作区可用 `.\.venv-pio\Scripts\python.exe`。共用firmware-c6工程，但硬件实现独立为board_amoled.cpp，原board_audio.cpp只用于墨水屏板。AMOLED使用16MB分区表partitions.csv，不覆盖NVS，保留原数据保护逻辑。12秒PCM环形缓冲与368×448 RGB565画布从PSRAM分配，I2S DMA使用内部RAM。
+本工作区可用 `.\.venv-pio\Scripts\python.exe`。共用software/firmware工程，但硬件实现独立为board_amoled.cpp，原board_audio.cpp只用于墨水屏板。AMOLED使用16MB分区表partitions.csv，不覆盖NVS，保留原数据保护逻辑。12秒PCM环形缓冲与368×448 RGB565画布从PSRAM分配，I2S DMA使用内部RAM。
 
 ## 硬件
 
