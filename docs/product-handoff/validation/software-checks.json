@@ -1,0 +1,69 @@
+{
+  "checked_on": "2026-12-25",
+  "tested_software_commit": "a26cdb936a0fafeef79bffa45d82984dc6f6afc3",
+  "local_environment": {
+    "os": "Windows",
+    "python": "3.13.6",
+    "platformio": "6.1.18",
+    "node": "22.22.0",
+    "cpp": "MSVC 2019 C++17"
+  },
+  "maintained_firmware_files_unchanged": 113,
+  "gateway_node_tests": {
+    "passed": 109,
+    "failed": 0
+  },
+  "deploy_node_tests_windows": {
+    "passed": 5,
+    "skipped": 1,
+    "failed": 0
+  },
+  "python_host_tests": {
+    "passed": 14,
+    "failed": 0
+  },
+  "cpp_host_programs": {
+    "passed": 13,
+    "failed": 0
+  },
+  "firmware_environments": {
+    "waveshare_s3g": {
+      "result": "success",
+      "duration": "00:01:42.373"
+    },
+    "waveshare_amoled18_v2": {
+      "result": "success",
+      "duration": "00:02:24.792"
+    },
+    "zhengchen_minicam_20": {
+      "result": "success",
+      "duration": "00:02:13.436"
+    },
+    "zhengchen_minicam_20_gpio11_ptt": {
+      "result": "success",
+      "duration": "00:02:14.459"
+    },
+    "taiji_knob32": {
+      "result": "success",
+      "duration": "00:01:07.271"
+    },
+    "waveshare_c6": {
+      "result": "success",
+      "duration": "00:01:53.454"
+    }
+  },
+  "shell_syntax": "passed",
+  "github_ci": {
+    "run_url": "https://github.com/castoryan-looper/Voxi/actions/runs/51757258531",
+    "tested_commit": "a26cdb936a0fafeef79bffa45d82984dc6f6afc3",
+    "handoff": "success",
+    "gateway_docker_deployment_tls": "success",
+    "firmware": "in_progress_at_recording"
+  },
+  "limitations": [
+    "No physical device test or production deployment",
+    "PCB ERC/DRC not rerun",
+    "Custom PCB BSP not implemented",
+    "npm audit reported one high-level advisory in existing ws dependency; lockfile unchanged"
+  ]
+}

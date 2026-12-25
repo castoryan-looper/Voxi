@@ -4,7 +4,7 @@
   "pad_record_count": 533,
   "print_parts": 6,
   "board_entries": 7,
-  "checked_local_links": 201,
+  "checked_local_links": 202,
   "result": "passed",
   "scope": "file integrity and handoff links; not manufacturing release"
 }
